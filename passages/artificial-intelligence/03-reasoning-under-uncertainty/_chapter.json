@@ -1,0 +1,8 @@
+{
+  "title": "Reasoning under Uncertainty",
+  "passages": [
+    { "id": "ai006", "title": "Sampling Methods", "no": 6, "tags": ["AI", "probability"], "links": ["ai007"] },
+    { "id": "ai007", "title": "Conditional Independence", "no": 7, "tags": ["AI", "probability"], "links": ["ai008"] },
+    { "id": "ai008", "title": "The Markovian Blanket", "no": 8, "tags": ["AI", "probability"], "links": ["ai007"] }
+  ]
+}

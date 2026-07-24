@@ -1,0 +1,7 @@
+{
+  "title": "Finite Automata",
+  "passages": [
+    { "id": "to001", "title": "Deterministic & Nondeterministic Finite Automata", "no": 1, "tags": ["ToC", "automata"], "links": ["to002", "to005"] },
+    { "id": "to002", "title": "The Chomsky Hierarchy", "no": 2, "tags": ["ToC", "hierarchy"], "links": ["to003"] }
+  ]
+}

@@ -20,64 +20,61 @@ window.NBPassages = (() => {
 
     content.innerHTML = frontHTML + indexHTML;
 
-    // Discover subjects
-    const subjects = await fetchJSON(PASSAGES_ROOT + 'machine-learning/_subject.json');
-    const subjectDir = 'machine-learning';
-
-    // Subject header
-    content.innerHTML += '<section id="subject-ml" style="padding: 0;">';
-    content.innerHTML += '<div class="subject-header"><div style="font-family: \'IM Fell English SC\', serif; font-size: 14px; letter-spacing: 5px; color: #6b675a;">Subject</div><h2>' + subjects.title + '</h2></div>';
-
-    // Load chapters
-    const chapterMeta = [];
+    // Load subject registry
+    const registry = await fetchJSON(PASSAGES_ROOT + 'subjects.json');
     const romanLabels = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-    for (let ci = 0; ci < subjects.chapters.length; ci++) {
-      const chSlug = subjects.chapters[ci];
-      const chPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/_chapter.json';
-      const chapter = await fetchJSON(chPath);
-      chapter.slug = chSlug;
-      chapter._subjectTitle = subjects.title;
-      chapter._chapterLabel = 'Chapter ' + (romanLabels[ci] || (ci + 1));
-      allChapters.push(chapter);
-      chapterMeta.push({ slug: chSlug, title: chapter.title, passages: chapter.passages });
 
-      content.innerHTML += '<div class="chapter" id="ch-' + chSlug + '">';
-      content.innerHTML += '<div class="chapter-header"><div style="font-family: \'IM Fell English SC\', serif; font-size: 13px; letter-spacing: 4px; color: #6b675a;">Chapter</div><h3>' + chapter.title + '</h3></div>';
+    // Load each subject
+    for (const subjectDir of registry.subjects) {
+      const subjects = await fetchJSON(PASSAGES_ROOT + subjectDir + '/_subject.json');
 
-      // Load passages
-      for (let i = 0; i < chapter.passages.length; i++) {
-        const pm = chapter.passages[i];
-        allPassages.push(pm);
+      content.innerHTML += '<section id="subject-' + subjectDir + '" style="padding: 0;">';
+      content.innerHTML += '<div class="subject-header"><div style="font-family: \'IM Fell English SC\', serif; font-size: 14px; letter-spacing: 5px; color: #6b675a;">Subject</div><h2>' + subjects.title + '</h2></div>';
 
-        const htmlPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/' + pm.id + '.html';
-        const passageHTML = await fetchHTML(htmlPath);
+      for (let ci = 0; ci < subjects.chapters.length; ci++) {
+        const chSlug = subjects.chapters[ci];
+        const chPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/_chapter.json';
+        const chapter = await fetchJSON(chPath);
+        chapter.slug = chSlug;
+        chapter._subjectTitle = subjects.title;
+        chapter._subjectDir = subjectDir;
+        chapter._chapterLabel = 'Chapter ' + (romanLabels[ci] || (ci + 1));
+        allChapters.push(chapter);
 
-        // Store passage file path for admin saves
-        NBAdmin.setPassageMeta({
-          ...NBAdmin._passageMeta,
-          [pm.id]: { path: htmlPath, no: pm.no }
-        });
+        content.innerHTML += '<div class="chapter" id="ch-' + chSlug + '">';
+        content.innerHTML += '<div class="chapter-header"><div style="font-family: \'IM Fell English SC\', serif; font-size: 13px; letter-spacing: 4px; color: #6b675a;">' + chapter._chapterLabel + '</div><h3>' + chapter.title + '</h3></div>';
 
-        const article = document.createElement('article');
-        article.id = pm.id;
-        article.innerHTML = '<div data-reveal>' + passageHTML + '</div>';
-        content.appendChild(article);
+        for (let i = 0; i < chapter.passages.length; i++) {
+          const pm = chapter.passages[i];
+          pm._subjectDir = subjectDir;
+          allPassages.push(pm);
 
-        // Add divider between passages (not after last in chapter)
-        if (i < chapter.passages.length - 1) {
-          content.innerHTML += '<div class="divider"><span class="divider-line"></span><span class="divider-mark">❦</span><span class="divider-line"></span></div>';
+          const htmlPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/' + pm.id + '.html';
+          const passageHTML = await fetchHTML(htmlPath);
+
+          NBAdmin.setPassageMeta({
+            ...NBAdmin._passageMeta,
+            [pm.id]: { path: htmlPath, no: pm.no }
+          });
+
+          const article = document.createElement('article');
+          article.id = pm.id;
+          article.innerHTML = '<div data-reveal>' + passageHTML + '</div>';
+          content.appendChild(article);
+
+          if (i < chapter.passages.length - 1) {
+            content.innerHTML += '<div class="divider"><span class="divider-line"></span><span class="divider-mark">❦</span><span class="divider-line"></span></div>';
+          }
         }
+
+        content.innerHTML += '</div>';
+        content.innerHTML += '<div class="divider"><span class="divider-line"></span><span class="divider-mark">❦</span><span class="divider-line"></span></div>';
       }
 
-      content.innerHTML += '</div>';
-
-      // Divider between chapters
+      content.innerHTML += '</section>';
       content.innerHTML += '<div class="divider"><span class="divider-line"></span><span class="divider-mark">❦</span><span class="divider-line"></span></div>';
     }
 
-    content.innerHTML += '</section>'; // close subject
-
-    content.innerHTML += '<div class="divider"><span class="divider-line"></span><span class="divider-mark">❦</span><span class="divider-line"></span></div>';
     content.innerHTML += colophonHTML;
 
     // Build index
@@ -89,7 +86,7 @@ window.NBPassages = (() => {
     // Build bounds (passage links)
     buildBounds();
 
-    return { allPassages, allChapters, chapterMeta };
+    return { allPassages, allChapters };
   }
 
   function buildIndex() {
@@ -149,7 +146,12 @@ window.NBPassages = (() => {
   function buildRailItems() {
     const items = [{ id: 'index', label: 'Index', glyph: '·' }];
 
+    let lastSubject = null;
     for (const ch of allChapters) {
+      if (ch._subjectTitle !== lastSubject) {
+        items.push({ id: 'ch-' + ch.slug, label: ch._subjectTitle, glyph: '§', isSubject: true });
+        lastSubject = ch._subjectTitle;
+      }
       items.push({ id: 'ch-' + ch.slug, label: ch.title, glyph: '§' });
       for (const pm of ch.passages) {
         items.push({ id: pm.id, label: '№' + pm.no + ' · ' + pm.title, glyph: '·' });

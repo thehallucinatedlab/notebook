@@ -1,0 +1,7 @@
+{
+  "title": "Infinite Automata & Complexity",
+  "passages": [
+    { "id": "to007", "title": "Büchi & ω-Automata", "no": 7, "tags": ["ToC", "infinite"], "links": ["to008"] },
+    { "id": "to008", "title": "Decidability & Complexity Classes", "no": 8, "tags": ["ToC", "complexity"], "links": [] }
+  ]
+}

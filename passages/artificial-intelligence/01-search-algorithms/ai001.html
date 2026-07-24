@@ -1,0 +1,10 @@
+<h2>Uninformed Search</h2>
+<div class="passage-meta">№ 1 · artificial intelligence · search</div>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">A</span>n uninformed search algorithm explores a search space with no knowledge of the goal's location — it simply expands every frontier node systematically. Also called <em>blind search</em>, it relies solely on the problem's definition: the initial state, the actions available at each state, and the transition model that describes what each action does.</p>
+<p>The simplest strategy is <strong>breadth-first search</strong> (BFS), which expands nodes in the order they are discovered — all nodes at depth $d$ are explored before any at depth $d + 1$. BFS is <em>complete</em>: it will find a solution if one exists, and it finds the shallowest (fewest-step) solution. Its time complexity is $O(b^d)$ and its space complexity is also $O(b^d)$, where $b$ is the branching factor and $d$ is the depth of the solution — a cost that grows exponentially.</p>
+<p><strong>Depth-first search</strong> (DFS) expands the deepest node in the current frontier first. It uses far less memory — $O(b \cdot d)$ — but is not guaranteed to find the shallowest solution, and in infinite search spaces it may wander forever down a fruitless branch. <strong>Depth-limited search</strong> caps the depth to avoid infinite loops, and <strong>iterative deepening</strong> repeatedly runs depth-limited search with increasing limits, combining DFS's memory efficiency with BFS's optimality.</p>
+<p><strong>Uniform-cost search</strong> expands the node with the lowest path cost $g(n)$, making it optimal when actions have varying costs. It generalises BFS to non-uniform step costs. All uninformed strategies share a common limitation: they explore blindly, treating every direction as equally promising. The <a href="#ai002">informed search</a> methods that follow use a heuristic to guide the exploration.</p>
+<div class="diagram-container" data-diagram="ai-search-tree"></div>
+<div class="spark-section"></div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-ai001"></div>

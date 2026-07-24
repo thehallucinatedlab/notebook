@@ -1,0 +1,7 @@
+{
+  "title": "Automata with Output",
+  "passages": [
+    { "id": "to005", "title": "Moore & Mealy Machines", "no": 5, "tags": ["ToC", "transducers"], "links": ["to006"] },
+    { "id": "to006", "title": "Transducers & Applications", "no": 6, "tags": ["ToC", "applications"], "links": ["to008"] }
+  ]
+}
