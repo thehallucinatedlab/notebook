@@ -1,17 +1,17 @@
 /**
- * passages.js — Loads subjects, chapters, and passages from /passages/ directory.
- * Fetches HTML files and renders them into the page.
+ * passages.js — Loads subjects, chapters, and passages lazily.
+ * Metadata is loaded upfront; passage HTML is fetched only when scrolled into view.
  */
 window.NBPassages = (() => {
   const PASSAGES_ROOT = 'passages/';
   let allPassages = [];
   let allChapters = [];
+  let lazyObserver = null;
 
   async function loadAll() {
     const content = document.getElementById('fl-content');
     if (!content) return;
 
-    // Load frontispiece, index section
     const [frontHTML, indexHTML, colophonHTML] = await Promise.all([
       fetchHTML('components/frontispiece.html'),
       fetchHTML('components/index-section.html'),
@@ -20,11 +20,9 @@ window.NBPassages = (() => {
 
     content.innerHTML = frontHTML + indexHTML;
 
-    // Load subject registry
     const registry = await fetchJSON(PASSAGES_ROOT + 'subjects.json');
     const romanLabels = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
-    // Load each subject
     for (const subjectDir of registry.subjects) {
       const subjects = await fetchJSON(PASSAGES_ROOT + subjectDir + '/_subject.json');
 
@@ -33,8 +31,7 @@ window.NBPassages = (() => {
 
       for (let ci = 0; ci < subjects.chapters.length; ci++) {
         const chSlug = subjects.chapters[ci];
-        const chPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/_chapter.json';
-        const chapter = await fetchJSON(chPath);
+        const chapter = await fetchJSON(PASSAGES_ROOT + subjectDir + '/' + chSlug + '/_chapter.json');
         chapter.slug = chSlug;
         chapter._subjectTitle = subjects.title;
         chapter._subjectDir = subjectDir;
@@ -47,19 +44,16 @@ window.NBPassages = (() => {
         for (let i = 0; i < chapter.passages.length; i++) {
           const pm = chapter.passages[i];
           pm._subjectDir = subjectDir;
+          pm._htmlPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/' + pm.id + '.html';
           allPassages.push(pm);
-
-          const htmlPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/' + pm.id + '.html';
-          const passageHTML = await fetchHTML(htmlPath);
-
-          NBAdmin.setPassageMeta({
-            ...NBAdmin._passageMeta,
-            [pm.id]: { path: htmlPath, no: pm.no }
-          });
 
           const article = document.createElement('article');
           article.id = pm.id;
-          article.innerHTML = '<div data-reveal>' + passageHTML + '</div>';
+          article.innerHTML = '<div class="passage-lazy" data-src="' + pm._htmlPath + '">'
+            + '<h2>' + pm.title + '</h2>'
+            + '<div class="passage-meta">№ ' + pm.no + ' · ' + (pm.tags[0] || '') + '</div>'
+            + '<div style="color: #6b675a; font-style: italic; padding: 20px 0; font-size: 15px;">Loading…</div>'
+            + '</div>';
           content.appendChild(article);
 
           if (i < chapter.passages.length - 1) {
@@ -77,16 +71,69 @@ window.NBPassages = (() => {
 
     content.innerHTML += colophonHTML;
 
-    // Build index
     buildIndex();
-
-    // Build rail navigation
     buildRailItems();
-
-    // Build bounds (passage links)
-    buildBounds();
+    setupLazyLoading();
 
     return { allPassages, allChapters };
+  }
+
+  function setupLazyLoading() {
+    lazyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          loadPassage(el);
+          lazyObserver.unobserve(el);
+        }
+      });
+    }, { rootMargin: '400px' });
+
+    document.querySelectorAll('.passage-lazy').forEach(el => lazyObserver.observe(el));
+  }
+
+  function loadPassage(el) {
+    const src = el.getAttribute('data-src');
+    if (!src || el.dataset.loaded) return;
+    el.dataset.loaded = 'loading';
+
+    fetchHTML(src).then(html => {
+      el.innerHTML = html;
+      el.dataset.loaded = 'true';
+
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+
+      try { NBRoughDiagrams.renderAll(); } catch (e) {}
+      try { NBD3Plots.renderAll(); } catch (e) {}
+      try { NBMetricsViz.renderAll(); } catch (e) {}
+
+      const article = el.closest('article');
+      if (article) buildBoundsForPassage(article.id);
+
+      if (typeof io !== 'undefined') {
+        el.querySelectorAll('[data-reveal]').forEach(child => io.observe(child));
+      }
+    }).catch(err => {
+      el.innerHTML = '<div style="color: #8b4513; padding: 20px; font-style: italic;">Passage could not be loaded.</div>';
+      console.warn('Lazy load failed:', src, err);
+    });
+  }
+
+  function loadPassageById(id) {
+    const el = document.querySelector('#' + id + ' .passage-lazy');
+    if (el && !el.dataset.loaded) {
+      loadPassage(el);
+    }
   }
 
   function buildIndex() {
@@ -94,7 +141,6 @@ window.NBPassages = (() => {
     if (!box) return;
     box.innerHTML = '';
 
-    // Group chapters by subject
     const grouped = {};
     for (const ch of allChapters) {
       const key = ch._subjectTitle;
@@ -105,7 +151,6 @@ window.NBPassages = (() => {
     for (const [subjectTitle, chapters] of Object.entries(grouped)) {
       const totalPassages = chapters.reduce((s, ch) => s + ch.passages.length, 0);
 
-      // Subject (expandable)
       const subj = document.createElement('div');
       subj.className = 'index-subject';
       subj.innerHTML = '<span class="caret">▶</span>'
@@ -113,7 +158,6 @@ window.NBPassages = (() => {
         + '<span class="subj-count">' + totalPassages + ' passages</span>';
       box.appendChild(subj);
 
-      // Chapters container (collapsible)
       const chaptersDiv = document.createElement('div');
       chaptersDiv.className = 'index-chapters';
 
@@ -130,6 +174,7 @@ window.NBPassages = (() => {
           a.innerHTML = '<span class="pass-title">' + pm.title + '</span>'
             + '<span class="pass-dots"></span>'
             + '<span class="pass-meta">' + pm.tags[0] + ' · №' + pm.no + '</span>';
+          a.addEventListener('click', () => loadPassageById(pm.id));
           chaptersDiv.appendChild(a);
         }
       }
@@ -162,31 +207,34 @@ window.NBPassages = (() => {
     NBNav.init(items);
   }
 
-  function buildBounds() {
-    for (const pm of allPassages) {
-      const bound = document.getElementById('bound-' + pm.id);
-      if (!bound) continue;
+  function buildBoundsForPassage(passageId) {
+    const bound = document.getElementById('bound-' + passageId);
+    if (!bound || bound.dataset.built) return;
+    bound.dataset.built = 'true';
 
-      const label = document.createElement('span');
-      label.className = 'bound-label';
-      label.textContent = 'Bound to';
-      bound.appendChild(label);
+    const pm = allPassages.find(p => p.id === passageId);
+    if (!pm || !(pm.links || []).length) return;
 
-      const row = document.createElement('div');
-      row.style.cssText = 'display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px;';
+    const label = document.createElement('span');
+    label.className = 'bound-label';
+    label.textContent = 'Bound to';
+    bound.appendChild(label);
 
-      for (const linkId of (pm.links || [])) {
-        const target = allPassages.find(p => p.id === linkId);
-        if (!target) continue;
-        const a = document.createElement('a');
-        a.href = '#' + linkId;
-        a.className = 'bound-link';
-        a.textContent = target.title + ' · №' + target.no;
-        row.appendChild(a);
-      }
+    const row = document.createElement('div');
+    row.style.cssText = 'display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px;';
 
-      if (row.children.length) bound.appendChild(row);
+    for (const linkId of pm.links) {
+      const target = allPassages.find(p => p.id === linkId);
+      if (!target) continue;
+      const a = document.createElement('a');
+      a.href = '#' + linkId;
+      a.className = 'bound-link';
+      a.textContent = target.title + ' · №' + target.no;
+      a.addEventListener('click', () => loadPassageById(linkId));
+      row.appendChild(a);
     }
+
+    if (row.children.length) bound.appendChild(row);
   }
 
   function getAllPassages() { return allPassages; }

@@ -2,6 +2,12 @@
    ULTIMATE NOTEBOOK — Design System
    ============================================ */
 
+/* --- Lazy Loading --- */
+.passage-lazy {
+  min-height: 80px;
+}
+.passage-lazy h2 { margin-bottom: 4px; }
+
 /* --- Base --- */
 :root {
   --paper: #fcfbf7;
