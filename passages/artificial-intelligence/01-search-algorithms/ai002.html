@@ -1,10 +1,8 @@
 <h2>Informed Search (A*)</h2>
 <div class="passage-meta">№ 2 · artificial intelligence · search</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">W</span>here uninformed search explores blindly, <em>informed search</em> uses a heuristic — an estimate of the cost from a node to the goal — to decide which node to expand next. The most celebrated algorithm in this class is <strong>A*</strong>, which ranks each node $n$ by the evaluation function</p>
-<p>$$f(n) = g(n) + h(n)$$</p>
-<p>where $g(n)$ is the actual cost from the start to $n$, and $h(n)$ is the heuristic estimate from $n$ to the goal. A* always expands the node with the lowest $f$-value. When the heuristic is <strong>admissible</strong> — it never overestimates the true cost — A* is guaranteed to find the optimal solution. When the heuristic is also <strong>consistent</strong> (the estimate never drops by more than the cost of a single step), every node expanded by A* has already reached its optimal cost, and no node needs to be re-expanded.</p>
-<p>The quality of the heuristic determines the efficiency. For the Euclidean distance puzzle, the straight-line distance to the goal is both admissible and consistent. A perfect heuristic ($h = h^*$) would expand only the optimal path; a zero heuristic ($h = 0$) reduces A* to uniform-cost search. The tighter the heuristic hugs the true cost without overestimating, the fewer nodes A* explores.</p>
-<p>Two other informed strategies are worth noting. <strong>Greedy best-first search</strong> expands the node closest to the goal ($f(n) = h(n)$), which is fast but not optimal. <strong>IDA*</strong> (iterative deepening A*) combines A*'s optimality with the memory efficiency of depth-limited search, using the $f$-value as a cost cutoff that increases each iteration. Both exploit the same principle: <a href="#ai001">blind expansion</a> is wasteful when you know where to look.</p>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">A</span>* uses a heuristic $h(n)$ — estimate from $n$ to goal. Evaluation: $f(n) = g(n) + h(n)$.</p>
+<p>Admissible heuristic: never overestimates. Consistent heuristic: never drops by more than one step cost. Both guarantee optimality.</p>
+<p>Greedy best-first: $f(n) = h(n)$. Fast but not optimal. IDA*: combines A* optimality with DFS memory efficiency.</p>
 <div class="spark-section"></div>
 <div class="artifact-container"></div>
 <div class="bound" id="bound-ai002"></div>

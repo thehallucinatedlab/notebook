@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Device Registration</title>
+  <style>
+    body { font-family: 'IM Fell English', Georgia, serif; background: #fcfbf7; color: #16150f; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    h1 { font-size: 24px; }
+    .hash { font-family: monospace; font-size: 14px; background: #f0efe8; padding: 16px; border: 1px solid #16150f; word-break: break-all; margin: 20px 0; user-select: all; }
+    .label { font-family: 'IM Fell English SC', serif; font-size: 13px; letter-spacing: 2px; color: #6b675a; margin-bottom: 4px; }
+    .info { font-size: 15px; color: #6b675a; line-height: 1.6; }
+    button { font-family: 'IM Fell English SC', serif; font-size: 14px; padding: 10px 20px; border: 1.5px solid #16150f; background: #fcfbf7; cursor: pointer; letter-spacing: 1px; }
+    button:hover { background: #16150f; color: #fcfbf7; }
+  </style>
+</head>
+<body>
+  <h1>Device Registration</h1>
+  <p class="info">Open this file in the browser of the device you want to register. It will generate a unique hash based on your device configuration. Copy the hash and add it to <code>devices.json</code>.</p>
+
+  <div class="label">Your Device Hash</div>
+  <div class="hash" id="hash">Click the button to generate…</div>
+
+  <button id="gen">Generate Device Hash</button>
+
+  <script>
+    document.getElementById('gen').onclick = async () => {
+      const fp = [
+        navigator.userAgent,
+        navigator.platform,
+        screen.width + 'x' + screen.height,
+        screen.colorDepth,
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+        navigator.languages.join(','),
+        navigator.hardwareConcurrency,
+        navigator.deviceMemory || 'unknown'
+      ].join('|||');
+
+      const msgBuffer = new TextEncoder().encode(fp);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+      document.getElementById('hash').textContent = hashHex;
+    };
+  </script>
+</body>
+</html>

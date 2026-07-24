@@ -1,62 +1,19 @@
 /**
- * admin.js — Admin editing: spark sections, artifacts, passage content
- * Uses GitHub Contents API to save changes.
+ * admin.js — Admin editing: spark sections, artifacts, passage content.
+ * Uses device-based auth. Edit controls appear automatically for registered devices.
  */
 window.NBAdmin = (() => {
   const REPO = 'TheQMLGuy/my-notebook';
   const BRANCH = 'main';
-  let passMeta = {}; // id -> { path, sha }
+  let passMeta = {};
 
   function init(metadata) {
     passMeta = metadata || {};
-    if (NBAuth.isAdmin()) document.body.classList.add('admin-mode');
-    setupLoginModal();
-    setupEditButton();
-  }
-
-  function setupLoginModal() {
-    const modal = document.getElementById('fl-login');
-    const tokenInput = document.getElementById('fl-login-token');
-    const errorDiv = document.getElementById('fl-login-error');
-    const submitBtn = document.getElementById('fl-login-submit');
-    const cancelBtn = document.getElementById('fl-login-cancel');
-    const editBtn = document.getElementById('fbtn-edit');
-
-    editBtn.onclick = () => {
-      if (NBAuth.isAdmin()) {
-        NBAuth.logout();
-        removeEditControls();
-        return;
-      }
-      modal.style.display = 'flex';
-      tokenInput.value = '';
-      errorDiv.style.display = 'none';
-      tokenInput.focus();
-    };
-
-    submitBtn.onclick = async () => {
-      const t = tokenInput.value.trim();
-      if (!t) return;
-      submitBtn.disabled = true;
-      errorDiv.style.display = 'none';
-      try {
-        await NBAuth.login(t);
-        modal.style.display = 'none';
-        addEditControls();
-      } catch (e) {
-        errorDiv.textContent = e.message;
-        errorDiv.style.display = 'block';
-      }
-      submitBtn.disabled = false;
-    };
-
-    cancelBtn.onclick = () => { modal.style.display = 'none'; };
-    modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
-    tokenInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitBtn.click(); });
-  }
-
-  function setupEditButton() {
-    if (NBAuth.isAdmin()) addEditControls();
+    if (NBAuth.isAdminUser()) {
+      document.body.classList.add('admin-mode');
+      addEditControls();
+      document.getElementById('fbtn-edit').textContent = '✎ Exit Edit';
+    }
   }
 
   function addEditControls() {
@@ -66,6 +23,7 @@ window.NBAdmin = (() => {
 
   function removeEditControls() {
     document.querySelectorAll('.admin-edit-btn').forEach(b => b.remove());
+    document.querySelectorAll('.admin-editor-wrap').forEach(e => e.remove());
   }
 
   function addEditBtn(container, type) {
@@ -165,5 +123,5 @@ window.NBAdmin = (() => {
 
   function setPassageMeta(meta) { passMeta = meta; }
 
-  return { init, setPassageMeta, addEditControls };
+  return { init, setPassageMeta, addEditControls, removeEditControls };
 })();

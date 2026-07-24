@@ -1,9 +1,8 @@
 <h2>Propositional Logic</h2>
 <div class="passage-meta">№ 4 · artificial intelligence · logic</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">P</span>ropositional logic is the simplest formal language for expressing truths about the world. A <strong>proposition</strong> is a statement that is either true or false — "the lamp is on," "the door is open." Complex propositions are built from atomic ones using connectives: $\neg$ (not), $\land$ (and), $\lor$ (or), $\rightarrow$ (implies), and $\leftrightarrow$ (if and only if).</p>
-<p>The meaning of each connective is defined by a <strong>truth table</strong>. Conjunction $P \land Q$ is true only when both $P$ and $Q$ are true. Disjunction $P \lor Q$ is true when at least one is true. Implication $P \rightarrow Q$ is false only when $P$ is true and $Q$ is false — it makes no claim about $Q$ when $P$ is false. These truth tables are the foundation of all reasoning in this system.</p>
-<p>A <strong>knowledge base</strong> (KB) is a set of propositions asserted as true. A sentence is <strong>satisfiable</strong> if there exists some assignment of truth values (a <em>model</em>) that makes it true. <strong>Entailment</strong>, written $\models$, holds when every model that satisfies the KB also satisfies a given sentence — the KB logically guarantees it. Checking entailment by enumerating all $2^n$ models is exponential, but practical algorithms like <strong>DPLL</strong> (Davis–Putnam–Logemann–Loveland) use constraint propagation and backtracking to decide satisfiability efficiently.</p>
-<p>Propositional logic is limited: it cannot express relationships between objects, quantify over individuals, or represent general rules. <a href="#ai005">Predicate logic</a> overcomes these limitations by introducing variables, quantifiers, and predicates.</p>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">P</span>ropositions: statements that are true or false. Connectives: $\neg$ (not), $\land$ (and), $\lor$ (or), $\rightarrow$ (implies), $\leftrightarrow$ (iff).</p>
+<p>Entailment $\models$: every model satisfying the KB satisfies the sentence. Satisfiability: does a model exist? DPLL decides satisfiability efficiently.</p>
+<p>Limited: cannot express relationships between objects or quantify over individuals. <a href="#ai005">Predicate logic</a> overcomes this.</p>
 <div class="spark-section"></div>
 <div class="artifact-container"></div>
 <div class="bound" id="bound-ai004"></div>

@@ -4,8 +4,8 @@
 (async function () {
   'use strict';
 
-  // 1. Auth
-  NBAuth.init();
+  // 1. Auth — device-based, seamless
+  await NBAuth.init();
 
   // 2. Load all passages and render page
   const { allPassages } = await NBPassages.loadAll();
@@ -44,7 +44,16 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
-  // 8. Overlay buttons
+  // 8. Edit button — shows status, admin controls are auto-detected
+  document.getElementById('fbtn-edit').onclick = () => {
+    if (NBAuth.isAdminUser()) {
+      NBAuth.logout();
+      NBAdmin.removeEditControls();
+      document.getElementById('fbtn-edit').textContent = '✎ Edit';
+    } else {
+      alert('This device is not registered. Open register.html on this device to get your device hash.');
+    }
+  };
   document.getElementById('fbtn-atlas').onclick = () => {
     const el = document.getElementById('fl-atlas');
     const open = el.style.display !== 'none';

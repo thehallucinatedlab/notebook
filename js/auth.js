@@ -1,87 +1,63 @@
 /**
- * auth.js — GitHub PAT Authentication
- * Only TheQMLGuy account is authorised for admin mode.
+ * auth.js — Device-based authentication.
+ * Computes a device fingerprint hash and checks against registered devices.
+ * No login, no PAT, no passwords. Seamless admin detection.
  */
 window.NBAuth = (() => {
-  const TOKEN_KEY = 'nb_github_token';
-  const USER_KEY = 'nb_github_user';
-  const AUTHORED_USER = 'TheQMLGuy';
-  const API = 'https://api.github.com';
+  let isAdmin = false;
 
-  let currentUser = null;
-  let token = null;
-
-  function init() {
-    token = localStorage.getItem(TOKEN_KEY);
-    const saved = localStorage.getItem(USER_KEY);
-    if (token && saved) {
-      try { currentUser = JSON.parse(saved); } catch (e) { currentUser = null; }
+  async function init() {
+    try {
+      const deviceId = await getDeviceId();
+      const devices = await fetch('devices.json').then(r => r.json());
+      isAdmin = devices.devices.some(d => d.id === deviceId);
+    } catch (e) {
+      console.warn('Auth check failed:', e);
+      isAdmin = false;
     }
-    updateUI();
+
+    if (isAdmin) {
+      document.body.classList.add('admin-mode');
+    }
   }
 
-  function isLoggedIn() { return !!token && !!currentUser; }
-  function isAdmin() { return isLoggedIn() && currentUser.login === AUTHORED_USER; }
-  function getToken() { return token; }
-  function getUser() { return currentUser; }
-
-  async function login(t) {
-    const res = await fetch(API + '/user', {
-      headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' }
-    });
-    if (!res.ok) throw new Error('Invalid token or rate limited.');
-    const user = await res.json();
-    if (user.login !== AUTHORED_USER) {
-      throw new Error('Account "' + user.login + '" is not authorised. Only ' + AUTHORED_USER + ' has admin access.');
-    }
-    token = t;
-    currentUser = user;
-    localStorage.setItem(TOKEN_KEY, token);
-    localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
-    document.body.classList.add('admin-mode');
-    updateUI();
-    return currentUser;
+  function isAdminUser() {
+    return isAdmin;
   }
 
   function logout() {
-    token = null;
-    currentUser = null;
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
+    isAdmin = false;
     document.body.classList.remove('admin-mode');
-    updateUI();
   }
 
-  function updateUI() {
-    const btn = document.getElementById('fbtn-edit');
-    if (!btn) return;
-    if (isAdmin()) {
-      btn.textContent = '✎ ' + currentUser.login;
-      btn.classList.add('solid');
-    } else {
-      btn.textContent = '✎ Edit';
-      btn.classList.remove('solid');
-    }
+  async function getDeviceId() {
+    const fingerprint = [
+      navigator.userAgent,
+      navigator.platform,
+      screen.width + 'x' + screen.height,
+      screen.colorDepth,
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      navigator.languages.join(','),
+      navigator.hardwareConcurrency,
+      navigator.deviceMemory || 'unknown'
+    ].join('|||');
+
+    const msgBuffer = new TextEncoder().encode(fingerprint);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
+  // Keep apiCall for admin.js spark/artifact editing via GitHub API
   async function apiCall(method, path, body) {
-    if (!token) throw new Error('Not logged in.');
-    const opts = {
-      method,
-      headers: {
-        'Authorization': 'Bearer ' + token,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      }
-    };
-    if (body) opts.body = JSON.stringify(body);
-    const res = await fetch(API + path, opts);
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || 'GitHub API error ' + res.status);
-    }
+    const token = localStorage.getItem('nb_token');
+    if (!token) throw new Error('No token found');
+    const opts = { method, headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' } };
+    if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    const res = await fetch('https://api.github.com' + path, opts);
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.message || 'API error ' + res.status); }
     return res.json();
   }
 
-  return { init, isLoggedIn, isAdmin, getToken, getUser, login, logout, apiCall };
+  return { init, isAdminUser, logout, apiCall };
 })();

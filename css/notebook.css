@@ -163,7 +163,7 @@ article p {
 .spark-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px;
 }
-.spark-item {}
+.spark-item { border-bottom: 1px solid rgba(22,21,15,0.08); padding-bottom: 12px; }
 .spark-label {
   font-family: var(--font-sc); font-size: 12px; letter-spacing: 2px;
   color: var(--accent); margin-bottom: 4px;
@@ -172,6 +172,14 @@ article p {
   font-family: var(--font-body); font-size: 17px; line-height: 1.6;
   color: var(--accent-dark); font-style: italic;
 }
+.spark-promote {
+  display: none; margin-top: 8px;
+  font-family: var(--font-sc); font-size: 11px; letter-spacing: 1px;
+  color: var(--accent); background: none; border: 1px dashed var(--accent);
+  padding: 4px 10px; cursor: pointer; transition: all .2s;
+}
+.spark-promote:hover { background: var(--ink); color: var(--paper); border-style: solid; }
+body.admin-mode .spark-promote { display: inline-block; }
 @media (max-width: 700px) { .spark-grid { grid-template-columns: 1fr; } }
 
 /* --- Artifact Container --- */
@@ -282,35 +290,11 @@ body.admin-mode .artifact-container:empty::before {
 
 /* --- Print --- */
 @media print {
-  #fl-toolbar, #fl-rail, .fl-overlay, #fl-pop, #fl-login { display: none !important; }
+  #fl-toolbar, #fl-rail, .fl-overlay, #fl-pop { display: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .dimmed { opacity: 1 !important; }
   article, section { break-inside: avoid; }
 }
-
-/* --- Login Modal --- */
-#fl-login {
-  position: fixed; inset: 0; z-index: 100;
-  display: none; align-items: center; justify-content: center;
-  background: rgba(22,21,15,0.55);
-}
-.login-card {
-  background: var(--paper); border: var(--border);
-  box-shadow: var(--shadow); padding: 36px 40px;
-  width: min(420px, 90vw);
-}
-.login-card h3 {
-  font-family: var(--font-sc); font-size: 14px; letter-spacing: 4px;
-  margin: 0 0 16px;
-}
-.login-card input {
-  font-family: var(--font-body); font-size: 16px;
-  color: var(--ink); background: var(--paper);
-  border: 1px solid var(--ink); padding: 8px 14px;
-  width: 100%; outline: none; margin-bottom: 16px;
-}
-.login-card .login-btns { display: flex; gap: 10px; justify-content: flex-end; }
-.login-error { color: #a00; font-style: italic; font-size: 14px; margin-bottom: 12px; }
 
 /* --- Admin edit controls --- */
 .admin-edit-btn {
