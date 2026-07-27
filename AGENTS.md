@@ -3,6 +3,21 @@
 This notebook is the running record of building a small language model (SLM).
 Each day's session is written up here — serially numbered, grouped by topic.
 
+## The Voice (READ THIS FIRST)
+
+**Passages are flowing prose. This is a book.**
+
+A passage is three to six paragraphs that run on from one another. It carries
+**no subheadings, no bullet lists, no numbered lists, no tables, no callout
+boxes and no monospace blocks.** Equations sit inside the sentences, as KaTeX.
+Definitions are made in the run of the prose, not in a glossary row.
+
+Anything that genuinely must be *shown* rather than said becomes a hand-drawn
+plate — see Plates below. That is the only permitted break in the text.
+
+The reference passage is № 2, *Byte-Pair Encoding*. Match its density and rhythm.
+If a draft has a heading in it, it is not finished.
+
 ## Content Policy (STRICT)
 1. Only refine what is in the source notes or session transcript. Do not add concepts, examples, or explanations not present in the source.
 2. Only fix grammar — spelling, punctuation, sentence structure. Nothing more.
@@ -38,30 +53,35 @@ Content lives under `passages/<subject>/<NN-chapter-slug>/`.
 3. **Register the passage** in that chapter's `_chapter.json`:
    ```json
    { "id": "slm022", "no": 22, "title": "…", "tags": ["topic", "Day 2"],
-     "date": "YYYY-MM-DD", "links": ["slm008"],
-     "sections": [ { "id": "slm022-s-intro", "title": "…" } ] }
+     "date": "YYYY-MM-DD", "links": ["slm008"] }
    ```
    - `tags[0]` is what shows in the index meta line.
    - `links` are cross-references; they drive the Atlas graph and the "Bound to" footer.
-   - `sections` are the subtopic dropdown. **Every `sections[].id` must be globally unique — always prefix it with the passage id** — and must match an `id=` in the passage HTML.
 4. **New chapter?** Create the directory with a `_chapter.json`, then add its slug to `passages/<subject>/_subject.json`.
    **New subject?** Create `_subject.json` and add the directory to `passages/subjects.json`.
-5. **Passage HTML** is a fragment, not a document. Expected skeleton:
+5. **Passage HTML** is a fragment, not a document. The whole of the permitted skeleton:
    ```html
    <h2>Title</h2>
    <div class="passage-meta">№ N · subject · tag</div>
-   <p>…prose…</p>
-   <h3 id="slmNNN-s-…">Subtopic</h3>
+   <p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">X</span>…</p>
+   <p>…</p>
+   <div class="diagram-container" data-diagram="slmNNN"></div>
    <div class="spark-section">…</div>
    <div class="artifact-container"></div>
    <div class="bound" id="bound-slmNNN"></div>
    ```
+   The opening capital is set as a drop cap, so the first paragraph is written
+   without it. Inside the prose only `<strong>`, `<em>`, `<a>` and `$…$` are used.
 
-## Available Markup
+## Plates
 
-- `<pre class="nb-block">` — monospace block for pipelines, token splits, merge traces.
-- `<div class="nb-callout">` — the one line that matters most in a section.
-- `<table class="nb-table">` — comparison tables.
-- `<ol class="nb-steps">` — numbered procedures.
-- `$…$` and `$$…$$` — KaTeX. Math inside `<pre>` and `<code>` is left alone.
-- `<div class="diagram-container" data-diagram="slmNNN"></div>` — add the matching draw function in `js/diagrams/rough-diagrams.js`.
+Structure is shown, never listed. A plate is a Rough.js drawing registered as
+`PLATES.slmNNN` in `js/diagrams/rough-diagrams.js` and placed with
+`<div class="diagram-container" data-diagram="slmNNN"></div>`.
+
+Reusable pieces already in that file: `mergeTrace` for BPE traces, plus
+`box`, `arrow`, `symbolRow`, `text` and `caption`. Every plate ends with a
+`caption()` — a short small-caps line, not a sentence.
+
+Reach for a plate when the content is a trace, a pipeline, a comparison of
+magnitudes, a timeline or an anatomical figure. Everything else is prose.

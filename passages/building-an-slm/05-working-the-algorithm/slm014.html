@@ -1,49 +1,9 @@
 <h2>Worked Example — low, lower, newest, widest</h2>
 <div class="passage-meta">№ 14 · building an SLM · worked example</div>
-
-<h3 id="slm014-s-corpus">The corpus</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he classic. Word and count, with <code>_</code> marking the end of a word:</p>
-<pre class="nb-block">low_ ×5      lower_ ×2      newest_ ×6      widest_ ×3</pre>
-<p>Everything starts as loose characters:</p>
-<pre class="nb-block">l o w _        ×5
-l o w e r _    ×2
-n e w e s t _  ×6
-w i d e s t _  ×3</pre>
-
-<h3 id="slm014-s-counts">First pair counts</h3>
-<table class="nb-table">
-  <thead><tr><th>pair</th><th>count</th><th>pair</th><th>count</th></tr></thead>
-  <tbody>
-    <tr><td>(l,o)</td><td>7</td><td>(e,s)</td><td>9</td></tr>
-    <tr><td>(o,w)</td><td>7</td><td>(s,t)</td><td>9</td></tr>
-    <tr><td>(w,_)</td><td>5</td><td>(t,_)</td><td>9</td></tr>
-    <tr><td>(w,e)</td><td>8</td><td>(n,e)</td><td>6</td></tr>
-    <tr><td>(e,r)</td><td>2</td><td>(w,i)</td><td>3</td></tr>
-  </tbody>
-</table>
-<p>Three-way tie at 9. Convention: take the first encountered.</p>
-
-<h3 id="slm014-s-merges">Eight merges</h3>
-<p><strong>Merge 1:</strong> <code>e</code>+<code>s</code> → <code>es</code>, giving <code>n e w es t _</code> and <code>w i d es t _</code>.<br>
-<strong>Merge 2:</strong> <code>es</code>+<code>t</code> → <code>est</code> (count 9).<br>
-<strong>Merge 3:</strong> <code>est</code>+<code>_</code> → <code>est_</code> (count 9).</p>
-<pre class="nb-block">l o w _        ×5
-l o w e r _    ×2
-n e w est_     ×6
-w i d est_     ×3</pre>
-<p><strong>Merge 4:</strong> <code>l</code>+<code>o</code> → <code>lo</code> (count 7).<br>
-<strong>Merge 5:</strong> <code>lo</code>+<code>w</code> → <code>low</code> (count 7).<br>
-<strong>Merge 6:</strong> <code>n</code>+<code>e</code> → <code>ne</code> (count 6).<br>
-<strong>Merge 7:</strong> <code>ne</code>+<code>w</code> → <code>new</code> (count 6).<br>
-<strong>Merge 8:</strong> <code>new</code>+<code>est_</code> → <code>newest_</code> (count 6).</p>
-<pre class="nb-block">low _          ×5
-low e r _      ×2
-newest_        ×6
-w i d est_     ×3</pre>
-
-<h3 id="slm014-s-emerged">What emerged</h3>
-<div class="nb-callout"><code>low</code> emerged as a unit, and <code>est_</code> — the English superlative suffix — emerged as a unit. Nobody told the algorithm that suffix exists.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>ake the classic corpus: <em>low</em> five times, <em>lower</em> twice, <em>newest</em> six times and <em>widest</em> three, with an underscore marking the end of each word and every word starting as loose characters. Counting the adjacent pairs gives l–o and o–w at seven, w–_ at five, w–e at eight, e–r at two, n–e at six, w–i at three, and a three-way tie at nine between e–s, s–t and t–_. The convention is to take the first encountered.</p>
+<p>So <strong>es</strong> merges first, then <strong>est</strong>, then <strong>est_</strong>, each still standing at nine. With those gone the leaders are l–o at seven, which gives <strong>lo</strong> and then <strong>low</strong>, and n–e at six, which gives <strong>ne</strong>, then <strong>new</strong>, and finally <strong>newest_</strong> as a single token in its own right.</p>
+<p>Look at what came out. <em>Low</em> emerged as a unit, and so did <em>est_</em> — the English superlative suffix — which no one had told the algorithm existed. It counted pairs, and the grammar fell out of the counting.</p>
+<div class="diagram-container" data-diagram="slm014"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

@@ -1,41 +1,9 @@
 <h2>Two Tables: The Vocabulary and the Embedding Matrix</h2>
 <div class="passage-meta">№ 7 · building an SLM · embeddings</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>wo different tables are in play, and they do different jobs.</p>
-
-<h3 id="slm007-s-table-1">Table 1 — the vocabulary</h3>
-<p>A dictionary of strings ↔ integers.</p>
-<pre class="nb-block">" fem"  ↔  22240
-"ur"    ↔  333
-" with" ↔  351</pre>
-<p>A plain text file on disk. No learning in it. Just a numbering scheme.</p>
-
-<h3 id="slm007-s-table-2">Table 2 — the embedding matrix</h3>
-<p>A grid of learned numbers, <code>vocab_size × d_model</code>.</p>
-<pre class="nb-block">row 22240 →  [0.03, -0.71, 0.44, ... ]   (768 numbers)
-row 333   →  [0.19,  0.02, -0.88, ... ]</pre>
-<p>These are weights. They were learned during training. This is part of the model.</p>
-
-<table class="nb-table">
-  <thead><tr><th></th><th>Vocabulary</th><th>Embedding matrix</th></tr></thead>
-  <tbody>
-    <tr><td>Contains</td><td>string ↔ integer ID</td><td>learned vectors</td></tr>
-    <tr><td>Shape</td><td>list of ~32k entries</td><td><em>V</em> × <em>d</em> grid of weights</td></tr>
-    <tr><td>Learned?</td><td>No</td><td>Yes</td></tr>
-    <tr><td>Used for</td><td>matching text</td><td>indexing by ID</td></tr>
-  </tbody>
-</table>
-
-<h3 id="slm007-s-which">Which table gets matched?</h3>
-<p>The vocabulary, always. String matching happens in Table 1. The embedding matrix is never searched or compared — it is only <em>indexed</em>. You arrive with ID 22240 and you fetch row 22240. No lookup, no search. Direct address.</p>
-
-<h3 id="slm007-s-reset">Does anything reset between messages?</h3>
-<p>No. Neither table ever changes.</p>
-<ul>
-  <li><strong>Vocabulary</strong> — frozen file, the same for every user, every conversation, forever.</li>
-  <li><strong>Embedding matrix</strong> — frozen weights, the same for everyone.</li>
-</ul>
-<div class="nb-callout">What <em>is</em> temporary are the activations — the intermediate numbers computed while processing your specific sentence. Those are created and thrown away per message. The tables are the permanent furniture; the activations are the conversation happening in the room.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>wo different tables are in play, and telling them apart settles a great deal. The first is the vocabulary, a dictionary of strings against integers — <em>&ldquo; fem&rdquo;</em> to 22240, <em>&ldquo;ur&rdquo;</em> to 333, <em>&ldquo; with&rdquo;</em> to 351. It is a plain file on disk with no learning in it whatsoever, a numbering scheme and nothing more. The second is the embedding matrix, a grid of learned numbers with one row per vocabulary entry and one column per model dimension. Those are weights; they were learned during training; they are part of the model.</p>
+<p>When text is matched, it is matched against the vocabulary, always. String comparison happens there and only there. The embedding matrix is never searched and never compared — it is indexed. You arrive already holding 22240 and you fetch row 22240. No lookup, no scan, a direct address.</p>
+<p>Neither table changes between one message and the next. The vocabulary is a frozen file, identical for every user and every conversation; the embedding weights are frozen too, identical for everyone. What <em>is</em> temporary are the activations — the intermediate numbers computed while a particular sentence is being processed, made and discarded with each message. The tables are the permanent furniture of the room; the activations are the conversation happening in it.</p>
+<div class="diagram-container" data-diagram="slm007"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

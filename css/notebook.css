@@ -155,54 +155,9 @@ article p {
   text-align: center; font-style: italic; font-size: 17px;
   color: var(--accent); margin: 0 0 28px;
 }
-article h3 {
-  font-family: var(--font-sc); font-weight: 400;
-  font-size: 17px; letter-spacing: 2px;
-  margin: 38px 0 14px; padding-bottom: 6px;
-  border-bottom: 1px solid rgba(22,21,15,0.22);
-}
-article ul, article ol { font-size: 19px; line-height: 1.75; margin: 0 0 20px; padding-left: 26px; }
-article li { margin-bottom: 9px; }
-article ol.nb-steps { list-style: decimal; }
-article ol.nb-steps li { padding-left: 4px; }
-
-/* --- Monospace blocks inside passages --- */
-.nb-block {
-  font-family: 'DejaVu Sans Mono', 'Consolas', 'Courier New', monospace;
-  font-size: 14px; line-height: 1.7; white-space: pre;
-  overflow-x: auto; margin: 0 0 22px;
-  padding: 16px 18px; border: 1px solid var(--ink);
-  background: rgba(22,21,15,0.025); color: var(--ink);
-}
-article code {
-  font-family: 'DejaVu Sans Mono', 'Consolas', 'Courier New', monospace;
-  font-size: .84em; padding: 1px 5px;
-  background: rgba(22,21,15,0.06); border-radius: 2px;
-}
-.nb-block code { background: none; padding: 0; font-size: inherit; }
-
-/* --- Callout --- */
-.nb-callout {
-  margin: 0 0 24px; padding: 16px 22px;
-  border-left: 3px solid var(--ink);
-  background: rgba(22,21,15,0.03);
-  font-size: 19px; line-height: 1.7; font-style: italic;
-}
-.nb-callout a { font-style: normal; }
-
-/* --- Tables --- */
-.nb-table {
-  width: 100%; border-collapse: collapse; margin: 0 0 24px;
-  font-size: 17px; display: block; overflow-x: auto;
-}
-.nb-table th, .nb-table td {
-  border: 1px solid rgba(22,21,15,0.28);
-  padding: 8px 12px; text-align: left; vertical-align: top;
-}
-.nb-table th {
-  font-family: var(--font-sc); font-weight: 400;
-  font-size: 13px; letter-spacing: 2px; background: rgba(22,21,15,0.05);
-}
+/* Passages are flowing prose. Structure is carried by the drawn plates in
+   .diagram-container, never by headings, lists, tables or boxes. */
+article .term { font-variant: small-caps; letter-spacing: .5px; }
 
 /* --- Spark Section --- */
 .spark-section {
@@ -267,9 +222,13 @@ body.admin-mode .artifact-container:empty::before {
 
 /* --- Diagram Container --- */
 .diagram-container {
-  margin: 30px 0; text-align: center;
+  margin: 36px 0 32px; text-align: center;
 }
 .diagram-container svg { max-width: 100%; }
+.diagram-caption {
+  font-family: var(--font-sc); font-size: 12px; letter-spacing: 3px;
+  color: var(--accent); margin-top: 12px;
+}
 
 /* --- Metric Cards (ml005) --- */
 .metric-card {
@@ -302,8 +261,8 @@ body.admin-mode .artifact-container:empty::before {
   font-family: var(--font-sc); font-size: 12px; letter-spacing: 1px;
   color: var(--accent); margin-left: auto;
 }
-.index-chapters, .index-passages, .index-subtopics { display: none; }
-.index-chapters.open, .index-passages.open, .index-subtopics.open { display: block; }
+.index-chapters, .index-passages { display: none; }
+.index-chapters.open, .index-passages.open { display: block; }
 .index-chapter {
   cursor: pointer; user-select: none;
   display: flex; align-items: baseline; gap: 10px;
@@ -323,26 +282,12 @@ body.admin-mode .artifact-container:empty::before {
   letter-spacing: 0; color: var(--ink);
 }
 .index-chapter .ch-count { margin-left: auto; font-size: 12px; letter-spacing: 1px; }
-.index-passage-row { display: flex; align-items: baseline; gap: 4px; }
-.sub-caret {
-  display: inline-block; width: 16px; padding-left: 48px;
-  font-size: 10px; color: var(--accent); cursor: pointer;
-  transition: transform .2s; transform-origin: 70% 50%;
-}
-.sub-caret.open { transform: rotate(90deg); }
 .index-passage {
-  flex: 1; display: flex; align-items: baseline; gap: 10px;
-  border: none; padding: 5px 0 5px 6px;
+  display: flex; align-items: baseline; gap: 10px;
+  border: none; padding: 5px 0 5px 54px;
   text-decoration: none; color: var(--ink);
 }
 .index-passage:hover { background: rgba(22,21,15,0.03); }
-.index-subtopic {
-  display: block; border: none; padding: 3px 0 3px 88px;
-  font-family: var(--font-body); font-size: 16px; font-style: italic;
-  color: var(--accent-dark); text-decoration: none;
-}
-.index-subtopic::before { content: '· '; color: var(--accent); }
-.index-subtopic:hover { background: rgba(22,21,15,0.03); }
 .index-passage .pass-title { font-size: 18px; }
 .index-passage .pass-dots {
   flex: 1; border-bottom: 1px dotted #b8b3a2;

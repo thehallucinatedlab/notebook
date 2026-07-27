@@ -15,28 +15,6 @@
         "slm003",
         "slm007",
         "slm005"
-      ],
-      "sections": [
-        {
-          "id": "slm006-s-cannot-multiply",
-          "title": "A network cannot multiply a word"
-        },
-        {
-          "id": "slm006-s-address",
-          "title": "An ID is an address, not a value"
-        },
-        {
-          "id": "slm006-s-ascii",
-          "title": "Why not just use ASCII?"
-        },
-        {
-          "id": "slm006-s-encode",
-          "title": "The full pipeline, end to end"
-        },
-        {
-          "id": "slm006-s-decode",
-          "title": "Decoding"
-        }
       ]
     },
     {
@@ -52,24 +30,6 @@
       "links": [
         "slm006",
         "slm009"
-      ],
-      "sections": [
-        {
-          "id": "slm007-s-table-1",
-          "title": "Table 1 — the vocabulary"
-        },
-        {
-          "id": "slm007-s-table-2",
-          "title": "Table 2 — the embedding matrix"
-        },
-        {
-          "id": "slm007-s-which",
-          "title": "Which table gets matched?"
-        },
-        {
-          "id": "slm007-s-reset",
-          "title": "Does anything reset between messages?"
-        }
       ]
     },
     {
@@ -85,20 +45,6 @@
       "links": [
         "slm007",
         "slm020"
-      ],
-      "sections": [
-        {
-          "id": "slm008-s-honest",
-          "title": "The honest answer"
-        },
-        {
-          "id": "slm008-s-warm-start",
-          "title": "A warm start, not knowledge"
-        },
-        {
-          "id": "slm008-s-where-meaning",
-          "title": "Where meaning actually lives"
-        }
       ]
     }
   ]

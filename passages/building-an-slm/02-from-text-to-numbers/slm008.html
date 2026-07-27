@@ -1,16 +1,8 @@
 <h2>Tokenization Carries No Meaning</h2>
 <div class="passage-meta">№ 8 · building an SLM · meaning</div>
-
-<h3 id="slm008-s-honest">The honest answer</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>okenization carries zero meaning. A model does not know what a word it has never seen means, and splitting that word into pieces does not tell it.</p>
-<p>Splitting "acetabulum" into <code>"acet" "ab" "ulum"</code> tells the model nothing about hip sockets. Tokenization is pure bookkeeping — chopping and numbering. Meaning does not live here.</p>
-
-<h3 id="slm008-s-warm-start">A warm start, not knowledge</h3>
-<p>What the pieces buy you is a warm start. The token <code>"ulum"</code> has appeared in thousands of other Latin anatomical terms during training, so the model has learned statistical associations for it — it tends to show up in formal anatomical contexts. That is a nudge in the right direction, not understanding.</p>
-
-<h3 id="slm008-s-where-meaning">Where meaning actually lives</h3>
-<div class="nb-callout">Actual meaning comes from the next two things: <strong>embeddings</strong>, where each token ID becomes a vector, and <strong>attention</strong>, where tokens read each other in context. This is precisely the boundary between Day 1 and Day 2.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>okenization carries no meaning at all, and it is worth saying so plainly rather than comfortingly. Splitting <em>acetabulum</em> into <em>acet</em>, <em>ab</em> and <em>ulum</em> tells the model nothing whatever about hip sockets. The work being done is bookkeeping — chopping and numbering — and meaning does not live there.</p>
+<p>What the pieces buy is a warm start rather than knowledge. The fragment <em>ulum</em> has appeared in thousands of other Latin anatomical terms during training, so the model has statistical associations for it and expects it in formal anatomical company. That is a nudge in a useful direction; it is not understanding.</p>
+<p>Meaning arrives from the two things that come next: <strong>embeddings</strong>, where each token ID becomes a vector, and <strong>attention</strong>, where tokens read one another in context. That boundary is precisely where Day 1 ends and Day 2 begins.</p>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

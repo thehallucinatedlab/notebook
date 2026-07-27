@@ -1,40 +1,12 @@
 <h2>Deriving the Optimal Vocabulary Size</h2>
 <div class="passage-meta">№ 18 · building an SLM · derivation</div>
-
-<h3 id="slm018-s-radix">Why radix economy gives a clean constant</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">R</span>epresenting $N$ in base $b$ costs $b$ symbols to carry, times $\log_b N$ digits:</p>
-<p>$$\text{cost}(b) = b \cdot \log_b N = b \cdot \frac{\ln N}{\ln b} = \ln N \cdot \frac{b}{\ln b}$$</p>
-<p>$\ln N$ factors out. It is a positive multiplier that does not depend on $b$, so the thing being minimised is just $b/\ln b$:</p>
-<p>$$\frac{d}{db}\left(\frac{b}{\ln b}\right) = \frac{\ln b - 1}{(\ln b)^2} = 0 \implies \ln b = 1 \implies b = e$$</p>
-<div class="nb-callout">The constant exists because $N$ cancelled. Remember that — it is the whole trick.</div>
-
-<h3 id="slm018-s-setup">Setting up the tokenization cost</h3>
-<p>Let $V$ = vocabulary size, $d$ = model width, $N_{\text{core}}$ = non-embedding parameters, $H$ = total information content of the corpus in bits.</p>
-<p>A vocabulary of $V$ tokens carries at most $\log_2 V$ bits per token, so the sequence length is</p>
-<p>$$n = \frac{H}{\log_2 V}$$</p>
-<p>Using the standard training-compute approximation $C \approx 6 \cdot N_{\text{params}} \cdot n$:</p>
-<p>$$C(V) = 6\,(Vd + N_{\text{core}}) \cdot \frac{H}{\log_2 V}$$</p>
-
-<h3 id="slm018-s-derivative">The derivative</h3>
-<p>Substitute $x = \log_2 V$, so $V = 2^x$:</p>
-<p>$$C \propto \frac{d\,2^{x} + N_{\text{core}}}{x}$$</p>
-<p>$$\frac{dC}{dx} = \frac{d\,2^{x}\ln 2 \cdot x - (d\,2^{x} + N_{\text{core}})}{x^{2}} = 0$$</p>
-<p>Using $x \ln 2 = \ln V$:</p>
-<p>$$\boxed{\;V\,d\,(\ln V - 1) = N_{\text{core}}\;}$$</p>
-
-<h3 id="slm018-s-test">Testing it</h3>
-<p>Small model, $d = 768$, $N_{\text{core}} = 100\text{M}$:</p>
-<pre class="nb-block">V(ln V − 1) = 100,000,000 / 768 = 130,208
-V = 15,000  →  15,000 × (9.616 − 1) = 129,240   ✓</pre>
-<p>So $V \approx 15{,}000$. Real small models use 32,000 — the right order of magnitude, roughly 2× low.</p>
-
-<h3 id="slm018-s-no-constant">Why there is no new constant</h3>
-<p>Look at the boxed equation. $d$ and $N_{\text{core}}$ are still in it. In the base-$e$ case, $N$ cancelled and left a pure number. Here nothing cancels — because the two costs are <strong>added</strong>, not multiplied. Add two things and you cannot factor out a common scale.</p>
-<div class="nb-callout">The optimum is not a universal constant. It is a function of the model's shape. Bigger model → bigger optimal vocabulary — which is exactly what is observed in practice: 32k for small models, 100k–200k for frontier ones.</div>
-
-<h3 id="slm018-s-breaks">Where the formula breaks</h3>
-<p>It assumes tokens are used uniformly, so each carries $\log_2 V$ bits. Real token frequencies are brutally Zipfian. Measured efficiency is roughly 30–35% of the uniform bound. Fold in a utilisation factor $\eta \approx 0.33$ and the formula tracks reality better, but $\eta$ itself drifts with $V$, which is why the clean version under-predicts.</p>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">S</span>tart with why the radix argument produces a clean constant at all. Writing $N$ in base $b$ costs $b$ symbols to carry and $\log_b N$ digits to hold, so $\text{cost}(b) = b \log_b N = \ln N \cdot \frac{b}{\ln b}$. The factor $\ln N$ does not depend on $b$ and drops out, leaving $b/\ln b$ to be minimised; its derivative $(\ln b - 1)/(\ln b)^2$ vanishes at $\ln b = 1$, and so $b = e$. The constant exists precisely because $N$ cancelled, and that is the whole trick.</p>
+<p>Now set the same problem for tokenization. Let $V$ be the vocabulary size, $d$ the model width, $N_{\text{core}}$ the non-embedding parameters and $H$ the information content of the corpus in bits. A vocabulary of $V$ tokens carries at most $\log_2 V$ bits per token, so the sequence length is $n = H / \log_2 V$, and with the standard training-compute approximation $C \approx 6 N_{\text{params}} n$ the total becomes $C(V) = 6\,(Vd + N_{\text{core}}) \cdot H / \log_2 V$.</p>
+<p>Substituting $x = \log_2 V$ makes $C \propto (d\,2^{x} + N_{\text{core}})/x$, and setting the derivative to zero gives $d\,2^{x}\ln 2 \cdot x = d\,2^{x} + N_{\text{core}}$. Since $x \ln 2 = \ln V$, this tidies into $V d (\ln V - 1) = N_{\text{core}}$.</p>
+<p>Test it on a small model. With $d = 768$ and $N_{\text{core}} = 100$M the condition reads $V(\ln V - 1) = 130{,}208$, and $V = 15{,}000$ gives $15{,}000 \times 8.616 = 129{,}240$. Real small models use 32,000 — the right order of magnitude, and roughly twice the prediction.</p>
+<p>But look at what survives in the result: $d$ and $N_{\text{core}}$ are both still there. In the radix case $N$ cancelled and left a pure number behind; here nothing cancels, because the two costs are <em>added</em> rather than multiplied, and no common scale can be factored out of a sum. There is therefore no new constant to be had. The optimum is a function of the model's shape, which is exactly why practice lands at 32,000 for small models and 100,000 to 200,000 for frontier ones.</p>
+<p>The derivation's weak point is the assumption that tokens are used uniformly and each therefore carries $\log_2 V$ bits. Real frequencies are Zipfian and measured efficiency runs at only thirty to thirty-five per cent of the uniform bound. Folding in a utilisation factor $\eta \approx 0.33$ tracks reality better, but $\eta$ itself drifts with $V$, which is why the clean version under-predicts.</p>
+<div class="diagram-container" data-diagram="slm018"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

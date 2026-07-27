@@ -13,28 +13,6 @@
       "links": [
         "slm009",
         "slm018"
-      ],
-      "sections": [
-        {
-          "id": "slm019-s-misconception",
-          "title": "Frontier models do not have giant vocabularies"
-        },
-        {
-          "id": "slm019-s-where",
-          "title": "Where the parameters live"
-        },
-        {
-          "id": "slm019-s-nuance",
-          "title": "Where nuance comes from"
-        },
-        {
-          "id": "slm019-s-laws",
-          "title": "Scaling laws, briefly"
-        },
-        {
-          "id": "slm019-s-takeaway",
-          "title": "The practical takeaway"
-        }
       ]
     },
     {
@@ -51,32 +29,6 @@
         "slm008",
         "slm015",
         "slm002"
-      ],
-      "sections": [
-        {
-          "id": "slm020-s-vs",
-          "title": "BPE against morphology"
-        },
-        {
-          "id": "slm020-s-exists",
-          "title": "It exists, and it mostly loses"
-        },
-        {
-          "id": "slm020-s-wins",
-          "title": "Where it genuinely wins"
-        },
-        {
-          "id": "slm020-s-proposal",
-          "title": "The two-stage curation proposal"
-        },
-        {
-          "id": "slm020-s-blackbox",
-          "title": "Why it will not open the black box"
-        },
-        {
-          "id": "slm020-s-verdict",
-          "title": "Verdict"
-        }
       ]
     }
   ]

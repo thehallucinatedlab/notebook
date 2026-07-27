@@ -140,8 +140,8 @@ window.NBPassages = (() => {
 
   /**
    * Builds the hierarchical index:
-   *   Subject  ▸  Chapter  ▸  Passage  ▸  Subtopic
-   * Every level above a passage is a collapsible dropdown.
+   *   Subject  ▸  Chapter  ▸  Passage
+   * Subjects and chapters are collapsible dropdowns; passages are the leaves.
    */
   function buildIndex() {
     const box = document.getElementById('fl-index');
@@ -181,15 +181,6 @@ window.NBPassages = (() => {
         passagesDiv.className = 'index-passages';
 
         for (const pm of ch.passages) {
-          const sections = pm.sections || [];
-
-          const row = document.createElement('div');
-          row.className = 'index-passage-row';
-
-          const sub = document.createElement('span');
-          sub.className = 'sub-caret';
-          sub.textContent = sections.length ? '▸' : '';
-
           const a = document.createElement('a');
           a.href = '#' + pm.id;
           a.className = 'index-passage';
@@ -197,33 +188,7 @@ window.NBPassages = (() => {
             + '<span class="pass-dots"></span>'
             + '<span class="pass-meta">' + (pm.tags[0] || '') + ' · №' + pm.no + '</span>';
           a.addEventListener('click', () => loadPassageById(pm.id));
-
-          row.appendChild(sub);
-          row.appendChild(a);
-          passagesDiv.appendChild(row);
-
-          if (sections.length) {
-            const subsDiv = document.createElement('div');
-            subsDiv.className = 'index-subtopics';
-            for (const sec of sections) {
-              const sa = document.createElement('a');
-              sa.href = '#' + sec.id;
-              sa.className = 'index-subtopic';
-              sa.textContent = sec.title;
-              sa.addEventListener('click', (e) => {
-                e.preventDefault();
-                jumpToSection(pm.id, sec.id);
-              });
-              subsDiv.appendChild(sa);
-            }
-            passagesDiv.appendChild(subsDiv);
-
-            sub.onclick = (e) => {
-              e.stopPropagation();
-              const open = subsDiv.classList.toggle('open');
-              sub.classList.toggle('open', open);
-            };
-          }
+          passagesDiv.appendChild(a);
         }
 
         chaptersDiv.appendChild(passagesDiv);
@@ -248,20 +213,9 @@ window.NBPassages = (() => {
   function wireIndexControls() {
     const expand = document.getElementById('fl-index-expand');
     const collapse = document.getElementById('fl-index-collapse');
-    const sel = '.index-subject, .index-chapters, .index-chapter, .index-passages, .index-subtopics, .sub-caret';
+    const sel = '.index-subject, .index-chapters, .index-chapter, .index-passages';
     if (expand) expand.onclick = () => document.querySelectorAll(sel).forEach(el => el.classList.add('open'));
     if (collapse) collapse.onclick = () => document.querySelectorAll(sel).forEach(el => el.classList.remove('open'));
-  }
-
-  /** Loads a passage if needed, then scrolls to one of its subtopic anchors. */
-  function jumpToSection(passageId, anchorId) {
-    loadPassageById(passageId);
-    let tries = 0;
-    (function attempt() {
-      if (document.getElementById(anchorId)) { NBNav.jump(anchorId); return; }
-      if (++tries > 50) { NBNav.jump(passageId); return; }
-      setTimeout(attempt, 60);
-    })();
   }
 
   function buildRailItems() {

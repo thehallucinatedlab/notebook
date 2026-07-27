@@ -14,24 +14,6 @@
       "links": [
         "slm002",
         "slm015"
-      ],
-      "sections": [
-        {
-          "id": "slm014-s-corpus",
-          "title": "The corpus"
-        },
-        {
-          "id": "slm014-s-counts",
-          "title": "First pair counts"
-        },
-        {
-          "id": "slm014-s-merges",
-          "title": "Eight merges"
-        },
-        {
-          "id": "slm014-s-emerged",
-          "title": "What emerged"
-        }
       ]
     },
     {
@@ -47,24 +29,6 @@
       "links": [
         "slm014",
         "slm020"
-      ],
-      "sections": [
-        {
-          "id": "slm015-s-corpus",
-          "title": "The corpus"
-        },
-        {
-          "id": "slm015-s-counts",
-          "title": "Pair counts"
-        },
-        {
-          "id": "slm015-s-merges",
-          "title": "Five merges"
-        },
-        {
-          "id": "slm015-s-root",
-          "title": "A Greek root out of pure counting"
-        }
       ]
     },
     {
@@ -79,28 +43,6 @@
       "links": [
         "slm014",
         "slm015"
-      ],
-      "sections": [
-        {
-          "id": "slm016-s-p1",
-          "title": "P1 — Run the merges"
-        },
-        {
-          "id": "slm016-s-p2",
-          "title": "P2 — Encode with given rules"
-        },
-        {
-          "id": "slm016-s-p3",
-          "title": "P3 — The specialist tokenizer"
-        },
-        {
-          "id": "slm016-s-p4",
-          "title": "P4 — Vocabulary maths"
-        },
-        {
-          "id": "slm016-s-p5",
-          "title": "P5 — The trap"
-        }
       ]
     }
   ]

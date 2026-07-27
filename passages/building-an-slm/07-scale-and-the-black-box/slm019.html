@@ -1,37 +1,11 @@
 <h2>Scaling — Where the Parameters Actually Go</h2>
 <div class="passage-meta">№ 19 · building an SLM · scaling laws</div>
-
-<h3 id="slm019-s-misconception">Frontier models do not have giant vocabularies</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he intuition that a trillion-parameter model must have a vast vocabulary — one that lets it catch nuances a smaller model cannot — is the wrong picture. Clearing it up is worth more than the answer.</p>
-<table class="nb-table">
-  <thead><tr><th>Model</th><th>Params</th><th>Vocabulary</th></tr></thead>
-  <tbody>
-    <tr><td>GPT-2</td><td>1.5B</td><td>50,257</td></tr>
-    <tr><td>Llama 2</td><td>70B</td><td>32,000</td></tr>
-    <tr><td>Llama 3</td><td>405B</td><td>128,256</td></tr>
-    <tr><td>Modern frontier</td><td>~10²–10³ B+</td><td>~100k–256k</td></tr>
-  </tbody>
-</table>
-<p>Parameters grew by five orders of magnitude. Vocabulary grew about 4×.</p>
-<div class="nb-callout">Anthropic has not published Fable 5's parameter count, so the 10-trillion figure cannot be confirmed.</div>
-
-<h3 id="slm019-s-where">Where the parameters live</h3>
-<p>Not the vocabulary — the layers. Attention and feed-forward weights, stacked deep.</p>
-<pre class="nb-block">Small model:     embeddings ≈ 30% of parameters
-Frontier model:  embeddings ≈ 1–2% of parameters</pre>
-<p>As models scale, the vocabulary becomes a rounding error.</p>
-
-<h3 id="slm019-s-nuance">Where nuance comes from</h3>
-<p>Depth and width. More layers means more successive transformations, which means more abstract features. Wider layers means more features per layer. Plus vastly more training data.</p>
-<p>The vocabulary is just the alphabet — Shakespeare and a shopping list use the same 26 letters.</p>
-
-<h3 id="slm019-s-laws">Scaling laws, briefly</h3>
-<p>Kaplan et al. (2020) found test loss follows a power law in parameters, data, and compute — smooth and predictable across orders of magnitude. Hoffmann et al. (2022, "Chinchilla") corrected the recipe: models were badly undertrained, and parameters and data should scale roughly together, around 20 tokens per parameter.</p>
-<div class="nb-callout">"Bigger is better" is really "bigger <em>and better-fed</em> is better."</div>
-
-<h3 id="slm019-s-takeaway">The practical takeaway</h3>
-<p>For a 100M-parameter anatomy SLM, vocabulary choice is one of the highest-leverage decisions available, because embeddings are around 30% of the budget. For a frontier lab it barely matters. We are operating in the regime where this actually counts.</p>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">F</span>rontier models do not have giant vocabularies, and correcting that picture is worth more than any answer built on it. GPT-2 held 50,257 tokens at 1.5 billion parameters; Llama 2 held 32,000 at seventy billion; Llama 3 held 128,256 at four hundred and five billion; today's frontier models sit somewhere between a hundred thousand and a quarter of a million. Parameters climbed by five orders of magnitude and the vocabulary roughly quadrupled. Anthropic has not published a parameter count for Fable 5, so the ten-trillion figure cannot be confirmed either way.</p>
+<p>The parameters are in the layers — attention and feed-forward weights, stacked deep. Embeddings account for something like thirty per cent of a small model and one or two per cent of a frontier one, so as models scale the vocabulary becomes a rounding error in the budget.</p>
+<p>Nuance comes from depth and width instead. More layers mean more successive transformations and therefore more abstract features; wider layers mean more features held at each stage; and both are fed by vastly more training data. The vocabulary is only the alphabet, and Shakespeare and a shopping list are written with the same twenty-six letters.</p>
+<p>The scaling laws themselves are worth naming. Kaplan and colleagues found in 2020 that test loss follows a power law in parameters, data and compute, smoothly and predictably across orders of magnitude. Hoffmann and colleagues corrected the recipe in 2022 with the Chinchilla results: models had been badly undertrained, and parameters and data should grow together at roughly twenty tokens per parameter. So &ldquo;bigger is better&rdquo; is more honestly &ldquo;bigger and better-fed is better&rdquo;.</p>
+<p>Which puts our own project in an unusual position. At a hundred million parameters the embedding table is around thirty per cent of everything we have, so the vocabulary is one of the highest-leverage decisions on the table. For a frontier lab it hardly matters at all. We happen to be working in the regime where it counts.</p>
+<div class="diagram-container" data-diagram="slm019"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

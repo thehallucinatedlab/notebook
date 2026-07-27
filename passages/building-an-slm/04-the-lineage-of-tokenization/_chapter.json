@@ -13,20 +13,6 @@
       "links": [
         "slm013",
         "slm005"
-      ],
-      "sections": [
-        {
-          "id": "slm012-s-old-world",
-          "title": "The old world, 1990s–2013"
-        },
-        {
-          "id": "slm012-s-unk",
-          "title": "The pain point: the UNK token"
-        },
-        {
-          "id": "slm012-s-mt",
-          "title": "Machine translation forced the issue"
-        }
       ]
     },
     {
@@ -42,24 +28,6 @@
       "links": [
         "slm012",
         "slm002"
-      ],
-      "sections": [
-        {
-          "id": "slm013-s-gage",
-          "title": "BPE was a compression algorithm"
-        },
-        {
-          "id": "slm013-s-borrowing",
-          "title": "The 2015 borrowing"
-        },
-        {
-          "id": "slm013-s-spread",
-          "title": "How it spread"
-        },
-        {
-          "id": "slm013-s-unsettled",
-          "title": "And it is not settled"
-        }
       ]
     }
   ]

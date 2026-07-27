@@ -14,20 +14,6 @@
       "links": [
         "slm002",
         "slm006"
-      ],
-      "sections": [
-        {
-          "id": "slm001-s-phase-a",
-          "title": "Phase A — Vocabulary training"
-        },
-        {
-          "id": "slm001-s-phase-b",
-          "title": "Phase B — Encoding"
-        },
-        {
-          "id": "slm001-s-exists",
-          "title": "Does the vocabulary already exist?"
-        }
       ]
     },
     {
@@ -44,24 +30,6 @@
         "slm001",
         "slm003",
         "slm014"
-      ],
-      "sections": [
-        {
-          "id": "slm002-s-huffman",
-          "title": "Close to Huffman, but not Huffman"
-        },
-        {
-          "id": "slm002-s-four-steps",
-          "title": "The four steps"
-        },
-        {
-          "id": "slm002-s-anatomy-run",
-          "title": "A run on a tiny anatomy corpus"
-        },
-        {
-          "id": "slm002-s-boundaries",
-          "title": "Where token boundaries come from"
-        }
       ]
     },
     {
@@ -77,20 +45,6 @@
       "links": [
         "slm002",
         "slm006"
-      ],
-      "sections": [
-        {
-          "id": "slm003-s-one-rule",
-          "title": "What one rule looks like"
-        },
-        {
-          "id": "slm003-s-real-file",
-          "title": "A real merges.txt"
-        },
-        {
-          "id": "slm003-s-rank",
-          "title": "Rank decides everything"
-        }
       ]
     },
     {
@@ -106,16 +60,6 @@
       "links": [
         "slm002",
         "slm009"
-      ],
-      "sections": [
-        {
-          "id": "slm004-s-frequency",
-          "title": "Pure frequency, nothing else"
-        },
-        {
-          "id": "slm004-s-lever",
-          "title": "The lever this gives us"
-        }
       ]
     },
     {
@@ -132,20 +76,6 @@
         "slm001",
         "slm006",
         "slm012"
-      ],
-      "sections": [
-        {
-          "id": "slm005-s-not-alphabet",
-          "title": "Not the alphabet — the 256 bytes"
-        },
-        {
-          "id": "slm005-s-proof",
-          "title": "Why this is a proof, not a hope"
-        },
-        {
-          "id": "slm005-s-worst-case",
-          "title": "The worst case is ugly, never broken"
-        }
       ]
     }
   ]

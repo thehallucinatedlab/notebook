@@ -25,7 +25,7 @@ Passage metadata is loaded upfront; passage bodies are fetched lazily as you scr
 
 ## The Index
 
-Subject ▸ Chapter ▸ Passage ▸ Subtopic — every level above a passage is a dropdown.
+Subject ▸ Chapter ▸ Passage — subjects and chapters are dropdowns.
 "Open all" / "Close all" expand the whole book at once.
 
 ## Adding content

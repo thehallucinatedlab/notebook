@@ -1,31 +1,11 @@
 <h2>Morphemes, Human Curation, and the Black Box</h2>
 <div class="passage-meta">№ 20 · building an SLM · morphology</div>
-
-<h3 id="slm020-s-vs">BPE against morphology</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">M</span>orphology is the study of meaningful word-parts — <em>acetabul-um</em>, <em>fem-oral</em>, <em>cardi-o-vascul-ar</em>. Syllabification (Wikipedia's <em>fe·mur</em>) is a related linguistic decomposition.</p>
-<p>The relationship to BPE is <strong>coincidental overlap, not shared design</strong>. BPE is purely statistical. It has no concept of meaning, roots, or syllables. But morphemes are frequently recurring strings — that is what makes them morphemes — so BPE often lands on them by accident.</p>
-
-<h3 id="slm020-s-exists">It exists, and it mostly loses</h3>
-<p>Morphology-aware tokenizers are a live research area: Morfessor, MorphPiece, FLOTA. The results are mostly disappointing. Compression gets worse, because linguistically correct splits are longer than frequency-optimal ones, and downstream quality is flat or slightly down. The model appears to care about statistical regularity more than linguistic correctness.</p>
-
-<h3 id="slm020-s-wins">Where it genuinely wins</h3>
-<ul>
-  <li><strong>Numbers.</strong> Forcing digits to tokenize individually (<code>"1234"</code> → <code>1 2 3 4</code>) measurably improves arithmetic. Modern models do this deliberately.</li>
-  <li><strong>Morphologically rich languages</strong> — Turkish, Finnish, Tamil.</li>
-  <li><strong>Character-level tasks</strong> — spelling, rhyming, counting letters.</li>
-</ul>
-
-<h3 id="slm020-s-proposal">The two-stage curation technique</h3>
-<p>A statistical pass followed by a human pass — BPE proposes, a person inspects the pieces and hands back a curated list the tokenizer must snap to — is real, and it is deployed. It is called <em>pre-tokenization rules plus curated vocabulary injection</em>. Digit-splitting is exactly that. Medical and legal domain adaptations curate term lists in exactly the filtering step of <a href="#slm011">vocabulary extension</a>.</p>
-
-<h3 id="slm020-s-blackbox">Why it will not open the black box</h3>
-<p>As an interpretability strategy, it does not help much. If "acetabulum" is a single clean morpheme-aligned token, you have a tidier input — but what the model does with it is still 32 layers of matrix multiplication that you cannot read.</p>
-<div class="nb-callout">Interpretability lives in embeddings, attention patterns, and circuits. Cleaning the input does not illuminate the machine. See <a href="#slm008">Tokenization Carries No Meaning</a>.</div>
-<p>There is also a scaling objection: the human step does not generalise. Curating anatomy terms is feasible. Curating for 100 languages across all domains is not. BPE's whole virtue is that it needs zero linguistic knowledge.</p>
-
-<h3 id="slm020-s-verdict">Verdict</h3>
-<p>For a domain-specific anatomy SLM — which is exactly what we are building — a curated term list on top of statistical BPE is a good, practical idea worth trying in Phase 1. What we would genuinely gain is consistency, better rare-term handling, and easier debugging of inputs. Just not the black-box prize.</p>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">M</span>orphology is the study of meaningful word-parts — <em>acetabul-um</em>, <em>fem-oral</em>, <em>cardi-o-vascul-ar</em> — and syllabification, Wikipedia's <em>fe·mur</em>, is a related decomposition along different lines. Its relationship to BPE is coincidental overlap rather than shared design. BPE is purely statistical and holds no concept of meaning, roots or syllables; but morphemes are strings that recur, which is what makes them morphemes, so BPE lands on them often enough to look deliberate.</p>
+<p>Tokenizers that aim at morphology on purpose do exist — Morfessor, MorphPiece, FLOTA — and they mostly lose. Compression gets worse, because linguistically correct splits run longer than frequency-optimal ones, and downstream quality comes out flat or slightly down. The model, it turns out, cares more about statistical regularity than about linguistic correctness.</p>
+<p>Where the idea genuinely wins is narrower and more interesting. Forcing digits apart, so that 1234 becomes four separate tokens, measurably improves arithmetic, and modern models do it deliberately. Morphologically rich languages such as Turkish, Finnish and Tamil benefit. So do character-level tasks — spelling, rhyming, counting letters — where the model needs to see inside the word.</p>
+<p>The two-stage arrangement, in which a statistical pass is followed by a human one, is likewise real and deployed. It goes by <em>pre-tokenization rules plus curated vocabulary injection</em>; digit-splitting is exactly that; and medical and legal adaptations curate their term lists at precisely the filtering step of vocabulary extension.</p>
+<p>As a route to interpretability, though, it does not deliver. A clean morpheme-aligned token gives a tidier input, but what happens to that input is still thirty-odd layers of matrix multiplication that no one can read. Interpretability lives in embeddings, in attention patterns, in circuits — cleaning what goes in does not illuminate the machine. There is a scaling objection too: curating anatomy terms is feasible, curating for a hundred languages across every domain is not, and needing no linguistic knowledge whatever is the single greatest virtue BPE has.</p>
+<p>The verdict for a domain-specific anatomy model is nonetheless favourable. A curated term list laid over statistical BPE is a good and practical idea, worth trying in Phase 1, and what it buys is consistency, better handling of rare terms and inputs that are easier to debug. Just not the black-box prize.</p>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

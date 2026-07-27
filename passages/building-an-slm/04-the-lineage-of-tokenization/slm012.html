@@ -1,19 +1,8 @@
 <h2>Before Subwords: Word Tokenizers and the UNK Problem</h2>
 <div class="passage-meta">№ 12 · building an SLM · history</div>
-
-<h3 id="slm012-s-old-world">The old world, 1990s–2013</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">R</span>ule-based word tokenization. Split on spaces, handle punctuation with hand-written rules — the Penn Treebank tokenizer, the Moses tokenizer. Every language needed its own rules. Chinese and Japanese have no spaces at all, so they needed entirely separate word-segmentation systems.</p>
-
-<h3 id="slm012-s-unk">The pain point: the UNK token</h3>
-<p>Vocabularies were fixed lists of words — say the top 50,000. Anything else became a single symbol: <code>&lt;UNK&gt;</code>, unknown.</p>
-<pre class="nb-block">"The patient's acetabulum was fractured"
-    →  "The patient's &lt;UNK&gt; was fractured"</pre>
-<p>The information was simply deleted. And it hit hardest exactly where it hurt most: names, numbers, medical and technical terms, and morphologically rich languages. Turkish and Finnish can generate thousands of forms from one root — a word-level vocabulary is hopeless there.</p>
-
-<h3 id="slm012-s-mt">Machine translation forced the issue</h3>
-<p>Around 2014–2015, neural translation systems were failing on rare words in a way that was commercially unacceptable. You cannot ship a translator that deletes people's names.</p>
-<div class="nb-callout">This is the pressure that produced subword tokenization — and eventually the byte floor that makes <code>&lt;UNK&gt;</code> mathematically impossible. See <a href="#slm005">The Byte Floor and the No-OOV Guarantee</a>.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">B</span>efore any of this, from the early nineties to about 2013, tokenization meant splitting on spaces and handling punctuation with hand-written rules. The Penn Treebank tokenizer and the Moses tokenizer were the workhorses, every language needed its own rule set, and Chinese and Japanese, having no spaces at all, needed entirely separate word-segmentation systems.</p>
+<p>The vocabulary was a fixed list of whole words — the commonest fifty thousand, say — and everything outside that list collapsed into a single symbol, <em>&lt;UNK&gt;</em>. So <em>&ldquo;The patient's acetabulum was fractured&rdquo;</em> reached the model as <em>&ldquo;The patient's &lt;UNK&gt; was fractured&rdquo;</em>, with the information simply deleted. It failed hardest exactly where failure was least affordable: on names, on numbers, on medical and technical terms, and on morphologically rich languages such as Turkish and Finnish, which generate thousands of surface forms from a single root and for which a word-level vocabulary is hopeless.</p>
+<p>Machine translation is what forced the issue, around 2014 and 2015. Neural translation systems were failing on rare words in a way that was commercially unacceptable, and no one can ship a translator that quietly deletes people's names.</p>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

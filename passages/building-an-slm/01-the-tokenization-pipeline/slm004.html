@@ -1,13 +1,7 @@
 <h2>Why " with" Stays Whole and " femur" Splits</h2>
 <div class="passage-meta">№ 4 · building an SLM · frequency</div>
-
-<h3 id="slm004-s-frequency">Pure frequency, nothing else</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">"</span>with" appears in nearly every English document ever written, so BPE merged it into a single token within the first few hundred merges. "femur" is rare in general web text, so its merge chain stopped partway and it arrives as <code>" fem"</code> + <code>"ur"</code>.</p>
-
-<h3 id="slm004-s-lever">The lever this gives us</h3>
-<p>That tokenizer was trained on general web text. Train your own BPE on an anatomy corpus and <em>femur</em>, <em>acetabulum</em>, <em>articulates</em> all become single tokens — because in that corpus they are frequent. Sequences get dramatically shorter, and the model wastes no capacity reassembling medical vocabulary.</p>
-<div class="nb-callout">This is a real design decision waiting in Phase 1 of our own build. See also <a href="#slm009">What Vocabulary Size Costs</a> and <a href="#slm011">Vocabulary Extension, Formally</a>.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he answer is frequency, and nothing else. <em>With</em> appears in very nearly every English document ever written, so BPE merged it into a single token within its first few hundred merges. <em>Femur</em> is rare in general web text, so its merge chain stopped partway and it arrives at the model in two pieces, <em>&ldquo; fem&rdquo;</em> and <em>&ldquo;ur&rdquo;</em>.</p>
+<p>Which is the whole lever, once you see it. That tokenizer was trained on general web text, and general web text is not what we are building for. Train BPE on an anatomy corpus instead and <em>femur</em>, <em>acetabulum</em> and <em>articulates</em> all become single tokens, because in that corpus they are frequent. Sequences grow dramatically shorter, and no part of the model's capacity is spent reassembling medical vocabulary that ought to have arrived whole. It is a real design decision, and it is waiting for us in Phase 1.</p>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

@@ -1,32 +1,9 @@
 <h2>Worked Example — cardio, cardiac, carditis</h2>
 <div class="passage-meta">№ 15 · building an SLM · worked example</div>
-
-<h3 id="slm015-s-corpus">The corpus</h3>
-<pre class="nb-block">cardio ×3      cardiac ×2      carditis ×1</pre>
-<pre class="nb-block">c a r d i o      ×3
-c a r d i a c    ×2
-c a r d i t i s  ×1</pre>
-
-<h3 id="slm015-s-counts">Pair counts</h3>
-<pre class="nb-block">(c,a)=6   (a,r)=6   (r,d)=6   (d,i)=6   (i,o)=3
-(i,a)=2   (i,t)=1   (a,c)=2   (t,i)=1   (i,s)=1</pre>
-
-<h3 id="slm015-s-merges">Five merges</h3>
-<p><strong>Merge 1:</strong> <code>c</code>+<code>a</code> → <code>ca</code> (6)<br>
-<strong>Merge 2:</strong> <code>ca</code>+<code>r</code> → <code>car</code> (6)<br>
-<strong>Merge 3:</strong> <code>car</code>+<code>d</code> → <code>card</code> (6)<br>
-<strong>Merge 4:</strong> <code>card</code>+<code>i</code> → <code>cardi</code> (6)<br>
-<strong>Merge 5:</strong> <code>cardi</code>+<code>o</code> → <code>cardio</code> (3)</p>
-<pre class="nb-block">cardio       ×3
-cardi a c    ×2
-cardi t i s  ×1</pre>
-
-<h3 id="slm015-s-root">A Greek root out of pure counting</h3>
-<div class="nb-callout"><code>cardi</code> — the Greek root for heart — fell out of pure counting. The algorithm has no idea what a heart is. It counted pairs.</div>
-<p>This is the same thing that produced <code>fem</code> in <a href="#slm002">the anatomy run</a>. BPE stumbles into morphemes because morphemes are, by their nature, frequently recurring strings — but it just as often produces splits that make a linguist wince:</p>
-<pre class="nb-block">"acetabulum"   →  "acet" "ab" "ulum"     (accidentally morpheme-ish ✓)
-"anesthetist"  →  "anes" "thet" "ist"    (meaningless middle ✗)</pre>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">N</span>ow a corpus of three medical words: <em>cardio</em> three times, <em>cardiac</em> twice and <em>carditis</em> once. The pairs c–a, a–r, r–d and d–i all stand at six, since every word begins the same way; i–o reaches three, i–a and a–c reach two, and i–t, t–i and i–s appear once apiece.</p>
+<p>The four pairs tied at six merge in turn, building <strong>ca</strong>, then <strong>car</strong>, then <strong>card</strong>, then <strong>cardi</strong>. The next merge takes cardi and o, at three, and closes <em>cardio</em> into a single token, leaving the other two words as cardi followed by their remaining letters.</p>
+<p>And there is <strong>cardi</strong> — the Greek root for heart — arrived at by nothing but counting. The algorithm has no idea what a heart is. It is the same accident that produced <em>fem</em> in the anatomy corpus, and it happens because morphemes are, by their nature, strings that recur. It fails just as readily: <em>acetabulum</em> comes apart into acet, ab and ulum, which is accidentally close to the real morphology, while <em>anesthetist</em> becomes anes, thet and ist, whose middle means nothing to anyone.</p>
+<div class="diagram-container" data-diagram="slm015"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

@@ -1,40 +1,10 @@
 <h2>Byte-Pair Encoding, Step by Step</h2>
 <div class="passage-meta">№ 2 · building an SLM · BPE</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">B</span>yte-Pair Encoding is the algorithm that builds the vocabulary in <a href="#slm001">Phase A</a>. It does not know grammar, meaning, or roots. It counts.</p>
-
-<h3 id="slm002-s-huffman">Close to Huffman, but not Huffman</h3>
-<p>BPE sits in the same family as Huffman coding, but it is not the same algorithm.</p>
-<ul>
-  <li><strong>Huffman</strong> — fixed symbol set, assigns short bit-codes to frequent symbols. It optimises <em>how you write</em> the symbols.</li>
-  <li><strong>BPE</strong> — builds the symbol set itself by merging. It optimises <em>what the symbols are</em>.</li>
-</ul>
-<p>Same underlying philosophy — frequent things get cheap — different mechanism.</p>
-
-<h3 id="slm002-s-four-steps">The four steps</h3>
-<ol class="nb-steps">
-  <li>Start with the base vocabulary: all 256 individual bytes.</li>
-  <li>Count every adjacent pair of symbols across the whole corpus.</li>
-  <li>Take the most frequent pair and merge it into one new symbol. Add it to the vocabulary.</li>
-  <li>Repeat from step 2 until the vocabulary hits your target size.</li>
-</ol>
-
-<h3 id="slm002-s-anatomy-run">A run on a tiny anatomy corpus</h3>
-<p>Words and their counts:</p>
-<pre class="nb-block">femur   ×5      femoral ×3      tibia ×4      tibial ×2</pre>
-<p>Everything starts as loose characters:</p>
-<pre class="nb-block">f e m u r          f e m o r a l          t i b i a          t i b i a l</pre>
-<p>Count the pairs. <code>f e</code> appears 8 times (5 + 3) — the most frequent. <strong>Merge 1:</strong> <code>f</code> + <code>e</code> → <code>fe</code></p>
-<pre class="nb-block">fe m u r           fe m o r a l           t i b i a          t i b i a l</pre>
-<p>Now <code>fe m</code> appears 8 times. <strong>Merge 2:</strong> <code>fe</code> + <code>m</code> → <code>fem</code></p>
-<pre class="nb-block">fem u r            fem o r a l            t i b i a          t i b i a l</pre>
-<p>Now the top pair is <code>t i</code> at 6. Merges 3–6 chew through the tibia words: <code>ti</code> → <code>tib</code> → <code>tibi</code> → <code>tibia</code>.</p>
-<pre class="nb-block">fem u r            fem o r a l            tibia              tibia l</pre>
-<p>Keep going and you eventually get <code>femur</code> whole, <code>fem</code> + <code>oral</code>, <code>tibia</code> whole, <code>tibia</code> + <code>l</code>.</p>
-<div class="nb-callout">Look at what emerged on its own: <strong>fem</strong> became a token. Nobody told the algorithm that <em>fem-</em> is a Latin stem shared by femur and femoral. It found it by counting.</div>
-
-<h3 id="slm002-s-boundaries">Where token boundaries come from</h3>
-<p>The end of a token is not decided by meaning or by rules. It is decided by which pairs co-occurred most often in the training corpus. At encode time the merge rules are replayed in the exact order they were learned, and that order is what determines where token boundaries land in your sentence.</p>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">B</span>yte-Pair Encoding builds the vocabulary that everything else depends on, and it does so without knowing a single thing about language. It begins with the 256 byte values, counts every adjacent pair of symbols across the corpus, merges the most frequent pair into one new symbol, and repeats until the vocabulary reaches its target size. Grammar, meaning, roots — none of it enters the calculation. The algorithm counts.</p>
+<p>It belongs to the same family as Huffman coding but works from the other end. Huffman takes a fixed set of symbols and assigns short codes to the frequent ones, optimising <em>how the symbols are written</em>; BPE constructs the symbol set itself by merging, optimising <em>what the symbols are</em>. The shared philosophy is that frequent things should be cheap.</p>
+<p>Watch it run on a small anatomy corpus — <em>femur</em> five times, <em>femoral</em> three, <em>tibia</em> four, <em>tibial</em> twice — where every word begins as loose characters. The pair f–e appears eight times, more than any other, so it merges into <strong>fe</strong>; then fe–m, also eight, merges into <strong>fem</strong>. The top pair is now t–i at six, and four further merges chew through the tibia words. Continue and <em>femur</em> closes into a single token, <em>femoral</em> settles as fem + oral, <em>tibia</em> stands whole, and <em>tibial</em> becomes tibia + l.</p>
+<p>Notice what emerged unbidden. <strong>Fem</strong> became a token. Nobody told the algorithm that <em>fem-</em> is a Latin stem shared between femur and femoral; it found the stem by counting, and would have found any other string that recurred as often. This is also the answer to where a token ends — not at a boundary decided by meaning or by rule, but wherever pairs happened to co-occur most often in the corpus. At encode time those merges are replayed in the exact order they were learned, and that order alone determines how a sentence is cut.</p>
+<div class="diagram-container" data-diagram="slm002"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

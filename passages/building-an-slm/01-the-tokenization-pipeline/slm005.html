@@ -1,20 +1,9 @@
 <h2>The Byte Floor and the No-OOV Guarantee</h2>
 <div class="passage-meta">№ 5 · building an SLM · byte-level BPE</div>
-
-<h3 id="slm005-s-not-alphabet">Not the alphabet — the 256 bytes</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he floor of the vocabulary is all <strong>256 byte values</strong>, and everything else is built on top of it as required. Not the alphabet — the bytes.</p>
-<p>The distinction matters. An alphabet-based floor only guarantees completeness for the languages you anticipated. Devanagari? Chinese? An emoji? A corrupted file? Not covered.</p>
-
-<h3 id="slm005-s-proof">Why this is a proof, not a hope</h3>
-<p>Every piece of digital text — in every language, every emoji, every typo, every corrupted character — is by definition a sequence of bytes. There is no exception, because that is what "digital text" <em>means</em>.</p>
-<div class="nb-callout">The guarantee is not "we included enough letters." It is "there is nothing else text could possibly be made of." That is what makes it a proof rather than a hope.</div>
-
-<h3 id="slm005-s-worst-case">The worst case is ugly, never broken</h3>
-<p>The worst case for an unknown string is not failure — it is falling all the way back to individual bytes. Long, ugly, but never stuck.</p>
-<pre class="nb-block">"acetabulum"  →  "acet" "ab" "ulum"        (3 tokens — decent merges exist)
-"Ωπξ"         →  byte fallback              (many tokens — ugly but works)</pre>
-<p>This is called <strong>byte-level BPE</strong>, and it is why every model since GPT-2 has a hard mathematical guarantee of no out-of-vocabulary failure.</p>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he floor of the vocabulary is not the alphabet. It is all 256 byte values, and everything else is built on top of them as required.</p>
+<p>The distinction carries the whole argument. An alphabet-based floor guarantees completeness only for the languages someone thought to anticipate — Devanagari, Chinese, an emoji, a corrupted file, none of them covered. Bytes have no such gap, because every piece of digital text, in every script, is by definition a sequence of bytes. There is no exception, since that is what <em>digital text</em> means. The guarantee is therefore not &ldquo;we included enough letters&rdquo; but &ldquo;there is nothing else text could possibly be made of&rdquo;, and that is a proof rather than a hope.</p>
+<p>What follows is that the worst case for an unfamiliar string is not failure but ugliness. <em>Acetabulum</em> has decent merges available and comes apart into three pieces; a string of Greek letters the tokenizer has never met falls all the way back to individual bytes and costs many tokens. Long, inelegant, and never stuck. This is <strong>byte-level BPE</strong>, and it is why every model since GPT-2 carries a hard mathematical guarantee against out-of-vocabulary failure.</p>
+<div class="diagram-container" data-diagram="slm005"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

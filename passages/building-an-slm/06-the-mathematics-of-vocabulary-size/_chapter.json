@@ -13,20 +13,6 @@
       "links": [
         "slm018",
         "slm009"
-      ],
-      "sections": [
-        {
-          "id": "slm017-s-what-e",
-          "title": "What base e actually optimises"
-        },
-        {
-          "id": "slm017-s-asymmetry",
-          "title": "The two costs are not symmetric"
-        },
-        {
-          "id": "slm017-s-zipf",
-          "title": "The second asymmetry: Zipf"
-        }
       ]
     },
     {
@@ -42,32 +28,6 @@
         "slm017",
         "slm009",
         "slm019"
-      ],
-      "sections": [
-        {
-          "id": "slm018-s-radix",
-          "title": "Why radix economy gives a clean constant"
-        },
-        {
-          "id": "slm018-s-setup",
-          "title": "Setting up the tokenization cost"
-        },
-        {
-          "id": "slm018-s-derivative",
-          "title": "The derivative"
-        },
-        {
-          "id": "slm018-s-test",
-          "title": "Testing it"
-        },
-        {
-          "id": "slm018-s-no-constant",
-          "title": "Why there is no new constant"
-        },
-        {
-          "id": "slm018-s-breaks",
-          "title": "Where the formula breaks"
-        }
       ]
     }
   ]

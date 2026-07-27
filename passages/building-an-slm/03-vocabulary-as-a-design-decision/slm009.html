@@ -1,25 +1,9 @@
 <h2>What Vocabulary Size Costs</h2>
 <div class="passage-meta">№ 9 · building an SLM · trade-offs</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">F</span>our concrete effects. This is where the base trade-off stops being abstract.</p>
-
-<h3 id="slm009-s-embed-params">Embedding parameters</h3>
-<p>The lookup table is <code>vocab_size × d_model</code>. For a small model with $d_{\text{model}} = 768$:</p>
-<pre class="nb-block">vocab 32,000   →   24.6M parameters
-vocab 100,000  →   76.8M parameters</pre>
-<p>For a 100M-parameter SLM, a 100k vocabulary means most of the model is a dictionary rather than reasoning machinery. This matters enormously for a build our size.</p>
-
-<h3 id="slm009-s-attention">Attention cost</h3>
-<p>Attention is $O(n^2)$ in sequence length. Cutting sequence length by 30% cuts attention cost by roughly 50%. Bigger vocabulary → shorter sequences → quadratically cheaper.</p>
-
-<h3 id="slm009-s-context">Context window</h3>
-<p>The window is measured in tokens, not words. A bad tokenizer for your domain means fewer actual anatomy paragraphs fit in the same window.</p>
-
-<h3 id="slm009-s-undertrained">Rare-token undertraining</h3>
-<p>Push the vocabulary too high and the tail tokens appear only a handful of times in training. Their embedding rows stay nearly random — learned garbage.</p>
-
-<h3 id="slm009-s-landing">The typical landing zone</h3>
-<div class="nb-callout">32k for small models. 100k–200k for frontier models. The derivation behind those numbers is in <a href="#slm018">Deriving the Optimal Vocabulary Size</a>.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">F</span>our things move when the vocabulary grows, and this is where the trade stops being abstract. The first is the embedding table itself, whose size is the vocabulary multiplied by the model width. At a width of 768, a vocabulary of 32,000 costs 24.6 million parameters and a vocabulary of 100,000 costs 76.8 million. For a model with a hundred million parameters in total, the larger choice means most of the model is a dictionary rather than reasoning machinery.</p>
+<p>The second and third pull the other way. Attention cost grows with the square of sequence length, so shortening sequences by thirty per cent cuts attention by roughly half — a bigger vocabulary buys shorter sequences and is therefore quadratically cheaper to run. The context window is measured in tokens rather than words for the same reason, so a tokenizer poorly matched to the domain fits fewer real anatomy paragraphs into the same window.</p>
+<p>The fourth is the quiet one. Push the vocabulary too high and the tokens in the tail appear only a handful of times in the whole of training; their embedding rows stay close to their random initialisation and amount to learned garbage. Between these pressures the usual landing zone is thirty-two thousand for small models and one to two hundred thousand for frontier ones.</p>
+<div class="diagram-container" data-diagram="slm009"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

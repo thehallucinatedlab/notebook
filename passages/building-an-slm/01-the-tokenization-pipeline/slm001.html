@@ -1,32 +1,10 @@
 <h2>Two Phases: Vocabulary Training, Then Encoding</h2>
 <div class="passage-meta">№ 1 · building an SLM · pipeline</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>okenization is really two separate processes that happen at completely different times. Once you split them, everything else falls into place.</p>
-
-<h3 id="slm001-s-phase-a">Phase A — Vocabulary training</h3>
-<p>This happens <strong>once</strong>, before the model is ever trained.</p>
-<pre class="nb-block">big pile of raw text  →  [BPE algorithm]  →  vocabulary + merge rules
-                                              (saved to disk as files)</pre>
-<p>The output is a static artefact — a list of roughly 32,000 token strings, each with an integer ID, plus an ordered list of merge rules. This is what OpenAI ships as <em>tiktoken</em>, and what Meta ships alongside Llama. The model does not exist yet at this point.</p>
-
-<h3 id="slm001-s-phase-b">Phase B — Encoding</h3>
-<p>This happens <strong>every</strong> time text enters the model — both during training and at inference.</p>
-<pre class="nb-block">"The femur articulates"
-        ↓  apply merge rules
-["The", " fem", "ur", " artic", "ulates"]
-        ↓  look up each in vocabulary
-[464, 22240, 333, 42062, 15968]          ← integer IDs
-        ↓  each ID indexes a row
-[[0.03, -0.71, ...], [0.44, ...], ...]   ← embedding vectors
-        ↓
-      model</pre>
-<p>Decoding runs it backwards: IDs → strings → concatenate → original text.</p>
-
-<h3 id="slm001-s-exists">Does the vocabulary already exist?</h3>
-<p>It exists. It is a file. It was frozen long before you typed anything, and your question is being matched against it, never added to it.</p>
-<div class="nb-callout">Note the step that is easy to miss: tokens become integers. The model never handles text at all. It handles ID numbers, and each ID is an address into a big lookup table — see <a href="#slm006">Why Tokens Become Numbers</a>.</div>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>okenization is not one process but two, and they happen at completely different times. Almost every confusion about it dissolves the moment the two are held apart.</p>
+<p>The first is <strong>vocabulary training</strong>, and it happens once, before the model exists at all. A large pile of raw text goes into the BPE algorithm, and what comes out is a vocabulary — some thirty-two thousand token strings, each with an integer ID — together with an ordered list of merge rules. Both are written to disk as ordinary files. This is what OpenAI ships as <em>tiktoken</em> and what Meta ships alongside Llama. No weights have been learned yet; nothing has been trained.</p>
+<p>The second is <strong>encoding</strong>, and it happens every single time text enters the model, during training and at inference alike. The sentence <em>&ldquo;The femur articulates&rdquo;</em> has the merge rules applied to it and becomes the pieces <em>&ldquo;The&rdquo;</em>, <em>&ldquo; fem&rdquo;</em>, <em>&ldquo;ur&rdquo;</em>, <em>&ldquo; artic&rdquo;</em>, <em>&ldquo;ulates&rdquo;</em>; each piece is looked up in the vocabulary and becomes an integer; each integer indexes a row of numbers; and those rows are what the model actually receives. Decoding runs the same road backwards — IDs to strings, strings concatenated, original text restored.</p>
+<p>So the vocabulary is not conjured when a question is asked. It is a file, frozen long before anyone typed anything, and a question is matched against it rather than added to it. The step easiest to miss is the one in the middle: tokens become integers, and the model never handles text at all.</p>
 <div class="diagram-container" data-diagram="slm001"></div>
-
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">

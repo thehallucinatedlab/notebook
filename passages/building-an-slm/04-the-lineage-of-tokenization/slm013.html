@@ -1,24 +1,10 @@
 <h2>From Compression to Language</h2>
 <div class="passage-meta">№ 13 · building an SLM · history</div>
-
-<h3 id="slm013-s-gage">BPE was a compression algorithm</h3>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">P</span>hilip Gage published Byte Pair Encoding in 1994 — in <em>The C Users Journal</em>, as a data compression technique. Nothing to do with language.</p>
-
-<h3 id="slm013-s-borrowing">The 2015 borrowing</h3>
-<p>In 2015, Sennrich, Haddow and Birch published <em>Neural Machine Translation of Rare Words with Subword Units</em>, and did something clever: they ran a compression algorithm on text and used its output as a vocabulary. The rare-word problem largely dissolved.</p>
-<div class="nb-callout">This is the origin of everything in this chapter.</div>
-
-<h3 id="slm013-s-spread">How it spread</h3>
-<ul>
-  <li><strong>WordPiece</strong> (Schuster &amp; Nakajima, 2012, for Japanese/Korean voice search; later used in BERT) — same idea, but merges by likelihood improvement rather than raw frequency.</li>
-  <li><strong>SentencePiece</strong> (Kudo &amp; Richardson, 2018) — treats input as a raw character stream including spaces, so no language-specific pre-tokenization is needed at all. Truly language-agnostic.</li>
-  <li><strong>Unigram LM</strong> (Kudo, 2018) — starts with a huge vocabulary and prunes downward instead of merging upward.</li>
-  <li><strong>Byte-level BPE</strong> (GPT-2, 2019) — dropped the character floor to a byte floor. <code>&lt;UNK&gt;</code> became mathematically impossible.</li>
-</ul>
-
-<h3 id="slm013-s-unsettled">And it is not settled</h3>
-<p>There is active research on removing tokenization entirely — ByT5, MegaByte, Byte Latent Transformer. Tokenization is a compression hack we have never quite escaped, and everyone knows it.</p>
-
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">P</span>hilip Gage published Byte Pair Encoding in 1994, in <em>The C Users Journal</em>, as a technique for compressing data. It had nothing to do with language, and for two decades nobody thought it did.</p>
+<p>In 2015 Sennrich, Haddow and Birch published <em>Neural Machine Translation of Rare Words with Subword Units</em> and did something quietly clever: they ran a compression algorithm over text and kept its output as a vocabulary. The rare-word problem largely dissolved, and everything in this chapter descends from that borrowing.</p>
+<p>From there it spread and diversified. WordPiece, devised by Schuster and Nakajima in 2012 for Japanese and Korean voice search and later carried into BERT, merges by likelihood improvement rather than raw frequency. SentencePiece, from Kudo and Richardson in 2018, treats its input as a raw character stream with the spaces left in, so that no language-specific pre-tokenization is needed at all. Unigram LM, also Kudo's, inverts the procedure entirely by starting from an enormous vocabulary and pruning downward. And byte-level BPE, shipped with GPT-2 in 2019, dropped the floor from characters to bytes and made <em>&lt;UNK&gt;</em> mathematically impossible.</p>
+<p>None of it is settled. ByT5, MegaByte and the Byte Latent Transformer all attempt to remove tokenization from the pipeline altogether. It remains a compression hack that the field has never quite escaped, and everyone working on it knows as much.</p>
+<div class="diagram-container" data-diagram="slm013"></div>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">
