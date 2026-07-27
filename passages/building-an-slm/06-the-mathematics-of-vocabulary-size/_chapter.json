@@ -1,0 +1,74 @@
+{
+  "title": "The Mathematics of Vocabulary Size",
+  "passages": [
+    {
+      "id": "slm017",
+      "no": 17,
+      "title": "Why the Answer Is Not e",
+      "tags": [
+        "radix economy",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm018",
+        "slm009"
+      ],
+      "sections": [
+        {
+          "id": "slm017-s-what-e",
+          "title": "What base e actually optimises"
+        },
+        {
+          "id": "slm017-s-asymmetry",
+          "title": "The two costs are not symmetric"
+        },
+        {
+          "id": "slm017-s-zipf",
+          "title": "The second asymmetry: Zipf"
+        }
+      ]
+    },
+    {
+      "id": "slm018",
+      "no": 18,
+      "title": "Deriving the Optimal Vocabulary Size",
+      "tags": [
+        "derivation",
+        "Day 1"
+      ],
+      "date": "2026-07-27",
+      "links": [
+        "slm017",
+        "slm009",
+        "slm019"
+      ],
+      "sections": [
+        {
+          "id": "slm018-s-radix",
+          "title": "Why radix economy gives a clean constant"
+        },
+        {
+          "id": "slm018-s-setup",
+          "title": "Setting up the tokenization cost"
+        },
+        {
+          "id": "slm018-s-derivative",
+          "title": "The derivative"
+        },
+        {
+          "id": "slm018-s-test",
+          "title": "Testing it"
+        },
+        {
+          "id": "slm018-s-no-constant",
+          "title": "Why there is no new constant"
+        },
+        {
+          "id": "slm018-s-breaks",
+          "title": "Where the formula breaks"
+        }
+      ]
+    }
+  ]
+}

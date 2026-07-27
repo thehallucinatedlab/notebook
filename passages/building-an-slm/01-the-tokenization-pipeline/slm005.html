@@ -1,0 +1,34 @@
+<h2>The Byte Floor and the No-OOV Guarantee</h2>
+<div class="passage-meta">№ 5 · building an SLM · byte-level BPE</div>
+
+<h3 id="slm005-s-not-alphabet">Not the alphabet — the 256 bytes</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">C</span>ompleteness does not come from including the alphabet as tokens. The floor of the vocabulary is all <strong>256 byte values</strong>, and everything else is built on top as required.</p>
+<p>Why that distinction matters: an alphabet-based floor only guarantees completeness for languages you anticipated. Devanagari? Chinese? An emoji? A corrupted file? Not covered.</p>
+
+<h3 id="slm005-s-proof">Why this is a proof, not a hope</h3>
+<p>Every piece of digital text — in every language, every emoji, every typo, every corrupted character — is by definition a sequence of bytes. There is no exception, because that is what "digital text" <em>means</em>.</p>
+<div class="nb-callout">The guarantee is not "we included enough letters." It is "there is nothing else text could possibly be made of." Eleven digits prove every number is expressible; 256 bytes prove every string is.</div>
+
+<h3 id="slm005-s-worst-case">The worst case is ugly, never broken</h3>
+<p>The worst case for an unknown string is not failure — it is falling all the way back to individual bytes. Long, ugly, but never stuck.</p>
+<pre class="nb-block">"acetabulum"  →  "acet" "ab" "ulum"        (3 tokens — decent merges exist)
+"Ωπξ"         →  byte fallback              (many tokens — ugly but works)</pre>
+<p>This is called <strong>byte-level BPE</strong>, and it is why every model since GPT-2 has a hard mathematical guarantee of no out-of-vocabulary failure.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">With 11 digits I can prove every number is expressible. Can you prove the same for text?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">So we ensure completeness by having the alphabets as tokens too, right?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm005"></div>

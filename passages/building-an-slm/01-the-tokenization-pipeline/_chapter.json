@@ -1,0 +1,152 @@
+{
+  "title": "The Tokenization Pipeline",
+  "passages": [
+    {
+      "id": "slm001",
+      "no": 1,
+      "title": "Two Phases: Vocabulary Training, Then Encoding",
+      "tags": [
+        "pipeline",
+        "tokenization",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm002",
+        "slm006"
+      ],
+      "sections": [
+        {
+          "id": "slm001-s-phase-a",
+          "title": "Phase A — Vocabulary training"
+        },
+        {
+          "id": "slm001-s-phase-b",
+          "title": "Phase B — Encoding"
+        },
+        {
+          "id": "slm001-s-exists",
+          "title": "Does the vocabulary already exist?"
+        }
+      ]
+    },
+    {
+      "id": "slm002",
+      "no": 2,
+      "title": "Byte-Pair Encoding, Step by Step",
+      "tags": [
+        "BPE",
+        "algorithm",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm001",
+        "slm003",
+        "slm014"
+      ],
+      "sections": [
+        {
+          "id": "slm002-s-huffman",
+          "title": "Close to Huffman, but not Huffman"
+        },
+        {
+          "id": "slm002-s-four-steps",
+          "title": "The four steps"
+        },
+        {
+          "id": "slm002-s-anatomy-run",
+          "title": "A run on a tiny anatomy corpus"
+        },
+        {
+          "id": "slm002-s-boundaries",
+          "title": "Where token boundaries come from"
+        }
+      ]
+    },
+    {
+      "id": "slm003",
+      "no": 3,
+      "title": "Merge Rules, Precisely",
+      "tags": [
+        "merge rules",
+        "BPE",
+        "Day 1"
+      ],
+      "date": "2026-07-27",
+      "links": [
+        "slm002",
+        "slm006"
+      ],
+      "sections": [
+        {
+          "id": "slm003-s-one-rule",
+          "title": "What one rule looks like"
+        },
+        {
+          "id": "slm003-s-real-file",
+          "title": "A real merges.txt"
+        },
+        {
+          "id": "slm003-s-rank",
+          "title": "Rank decides everything"
+        }
+      ]
+    },
+    {
+      "id": "slm004",
+      "no": 4,
+      "title": "Why \" with\" Stays Whole and \" femur\" Splits",
+      "tags": [
+        "frequency",
+        "domain tokenizers",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm002",
+        "slm009"
+      ],
+      "sections": [
+        {
+          "id": "slm004-s-frequency",
+          "title": "Pure frequency, nothing else"
+        },
+        {
+          "id": "slm004-s-lever",
+          "title": "The lever this gives us"
+        }
+      ]
+    },
+    {
+      "id": "slm005",
+      "no": 5,
+      "title": "The Byte Floor and the No-OOV Guarantee",
+      "tags": [
+        "byte-level BPE",
+        "completeness",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm001",
+        "slm006",
+        "slm012"
+      ],
+      "sections": [
+        {
+          "id": "slm005-s-not-alphabet",
+          "title": "Not the alphabet — the 256 bytes"
+        },
+        {
+          "id": "slm005-s-proof",
+          "title": "Why this is a proof, not a hope"
+        },
+        {
+          "id": "slm005-s-worst-case",
+          "title": "The worst case is ugly, never broken"
+        }
+      ]
+    }
+  ]
+}

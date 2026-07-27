@@ -13,7 +13,7 @@
   // 3. Init admin (needs passage metadata for save paths)
   const adminMeta = {};
   allPassages.forEach(p => {
-    adminMeta[p.id] = { path: 'passages/' + (p._subjectDir || 'machine-learning') + '/' + getChapterSlug(p) + '/' + p.id + '.html' };
+    adminMeta[p.id] = { path: p._htmlPath };
   });
   NBAdmin.init(adminMeta);
 
@@ -107,20 +107,6 @@
       const el = document.getElementById(id);
       if (el) el.style.display = 'none';
     });
-  }
-
-  function getChapterSlug(passage) {
-    if (passage.id.startsWith('ml001') || passage.id.startsWith('ml002')) return '01-foundations';
-    if (passage.id.startsWith('ml003') || passage.id.startsWith('ml004')) return '02-regression';
-    if (passage.id.startsWith('ml005')) return '03-evaluation';
-    if (passage.id.startsWith('ai001') || passage.id.startsWith('ai002') || passage.id.startsWith('ai003')) return '01-search-algorithms';
-    if (passage.id.startsWith('ai004') || passage.id.startsWith('ai005')) return '02-logic';
-    if (passage.id.startsWith('ai006') || passage.id.startsWith('ai007') || passage.id.startsWith('ai008')) return '03-reasoning-under-uncertainty';
-    if (passage.id.startsWith('to001') || passage.id.startsWith('to002')) return '01-finite-automata';
-    if (passage.id.startsWith('to003') || passage.id.startsWith('to004')) return '02-pushdown-and-turing';
-    if (passage.id.startsWith('to005') || passage.id.startsWith('to006')) return '03-automata-with-output';
-    if (passage.id.startsWith('to007') || passage.id.startsWith('to008')) return '04-infinite-automata-and-complexity';
-    return '00-uncategorised';
   }
 
 })();

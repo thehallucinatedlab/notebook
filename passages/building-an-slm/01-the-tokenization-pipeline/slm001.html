@@ -1,0 +1,46 @@
+<h2>Two Phases: Vocabulary Training, Then Encoding</h2>
+<div class="passage-meta">№ 1 · building an SLM · pipeline</div>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>okenization is really two separate processes that happen at completely different times. Once you split them, everything else falls into place.</p>
+
+<h3 id="slm001-s-phase-a">Phase A — Vocabulary training</h3>
+<p>This happens <strong>once</strong>, before the model is ever trained.</p>
+<pre class="nb-block">big pile of raw text  →  [BPE algorithm]  →  vocabulary + merge rules
+                                              (saved to disk as files)</pre>
+<p>The output is a static artefact — a list of roughly 32,000 token strings, each with an integer ID, plus an ordered list of merge rules. This is what OpenAI ships as <em>tiktoken</em>, and what Meta ships alongside Llama. The model does not exist yet at this point.</p>
+
+<h3 id="slm001-s-phase-b">Phase B — Encoding</h3>
+<p>This happens <strong>every</strong> time text enters the model — both during training and at inference.</p>
+<pre class="nb-block">"The femur articulates"
+        ↓  apply merge rules
+["The", " fem", "ur", " artic", "ulates"]
+        ↓  look up each in vocabulary
+[464, 22240, 333, 42062, 15968]          ← integer IDs
+        ↓  each ID indexes a row
+[[0.03, -0.71, ...], [0.44, ...], ...]   ← embedding vectors
+        ↓
+      model</pre>
+<p>Decoding runs it backwards: IDs → strings → concatenate → original text.</p>
+
+<h3 id="slm001-s-exists">Does the vocabulary already exist?</h3>
+<p>It exists. It is a file. It was frozen long before you typed anything, and your question is being matched against it, never added to it.</p>
+<div class="nb-callout">Note the step that is easy to miss: tokens become integers. The model never handles text at all. It handles ID numbers, and each ID is an address into a big lookup table — see <a href="#slm006">Why Tokens Become Numbers</a>.</div>
+
+<div class="diagram-container" data-diagram="slm001"></div>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Does the vocabulary actually exist behind the LLM, or is it created when we ask a question?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Correction</div>
+      <div class="spark-text">Subword pieces are larger than characters and smaller than words — "fem" is bigger than "f", smaller than "femur". Not "smaller than words but not smaller than characters".</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm001"></div>

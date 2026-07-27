@@ -1,0 +1,27 @@
+<h2>Why " with" Stays Whole and " femur" Splits</h2>
+<div class="passage-meta">№ 4 · building an SLM · frequency</div>
+
+<h3 id="slm004-s-frequency">Pure frequency, nothing else</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">"</span>with" appears in nearly every English document ever written, so BPE merged it into a single token within the first few hundred merges. "femur" is rare in general web text, so its merge chain stopped partway and it arrives as <code>" fem"</code> + <code>"ur"</code>.</p>
+
+<h3 id="slm004-s-lever">The lever this gives us</h3>
+<p>That tokenizer was trained on general web text. Train your own BPE on an anatomy corpus and <em>femur</em>, <em>acetabulum</em>, <em>articulates</em> all become single tokens — because in that corpus they are frequent. Sequences get dramatically shorter, and the model wastes no capacity reassembling medical vocabulary.</p>
+<div class="nb-callout">This is a real design decision waiting in Phase 1 of our own build. See also <a href="#slm009">What Vocabulary Size Costs</a> and <a href="#slm011">Vocabulary Extension, Formally</a>.</div>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Why did " with" stay whole but " femur" split into " fem" + "ur"?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Open question</div>
+      <div class="spark-text">What would an anatomy-trained tokenizer do to an ordinary sentence like "I went to the shop yesterday"? — set as practice problem P3.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm004"></div>

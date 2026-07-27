@@ -1,0 +1,51 @@
+<h2>Scaling — Where the Parameters Actually Go</h2>
+<div class="passage-meta">№ 19 · building an SLM · scaling laws</div>
+
+<h3 id="slm019-s-misconception">Frontier models do not have giant vocabularies</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he intuition that a trillion-parameter model must have a vast vocabulary — one that lets it catch nuances a smaller model cannot — is the wrong picture. Clearing it up is worth more than the answer.</p>
+<table class="nb-table">
+  <thead><tr><th>Model</th><th>Params</th><th>Vocabulary</th></tr></thead>
+  <tbody>
+    <tr><td>GPT-2</td><td>1.5B</td><td>50,257</td></tr>
+    <tr><td>Llama 2</td><td>70B</td><td>32,000</td></tr>
+    <tr><td>Llama 3</td><td>405B</td><td>128,256</td></tr>
+    <tr><td>Modern frontier</td><td>~10²–10³ B+</td><td>~100k–256k</td></tr>
+  </tbody>
+</table>
+<p>Parameters grew by five orders of magnitude. Vocabulary grew about 4×.</p>
+<div class="nb-callout">Anthropic has not published Fable 5's parameter count, so the 10-trillion figure cannot be confirmed.</div>
+
+<h3 id="slm019-s-where">Where the parameters live</h3>
+<p>Not the vocabulary — the layers. Attention and feed-forward weights, stacked deep.</p>
+<pre class="nb-block">Small model:     embeddings ≈ 30% of parameters
+Frontier model:  embeddings ≈ 1–2% of parameters</pre>
+<p>As models scale, the vocabulary becomes a rounding error.</p>
+
+<h3 id="slm019-s-nuance">Where nuance comes from</h3>
+<p>Depth and width. More layers means more successive transformations, which means more abstract features. Wider layers means more features per layer. Plus vastly more training data.</p>
+<p>The vocabulary is just the alphabet — Shakespeare and a shopping list use the same 26 letters.</p>
+
+<h3 id="slm019-s-laws">Scaling laws, briefly</h3>
+<p>Kaplan et al. (2020) found test loss follows a power law in parameters, data, and compute — smooth and predictable across orders of magnitude. Hoffmann et al. (2022, "Chinchilla") corrected the recipe: models were badly undertrained, and parameters and data should scale roughly together, around 20 tokens per parameter.</p>
+<div class="nb-callout">"Bigger is better" is really "bigger <em>and better-fed</em> is better."</div>
+
+<h3 id="slm019-s-takeaway">The practical takeaway</h3>
+<p>For a 100M-parameter anatomy SLM, vocabulary choice is one of the highest-leverage decisions available, because embeddings are around 30% of the budget. For a frontier lab it barely matters. We are operating in the regime where this actually counts.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Does a frontier model's huge parameter count mean its vocabulary is so large it can identify nuances a weaker model cannot?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">What does "scaling" actually mean? Is it the main thing behind "bigger is better"?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm019"></div>

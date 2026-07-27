@@ -1,0 +1,37 @@
+<h2>Why the Answer Is Not e</h2>
+<div class="passage-meta">№ 17 · building an SLM · radix economy</div>
+
+<h3 id="slm017-s-what-e">What base e actually optimises</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>he base-$e$ result minimises $\text{cost} = \text{base} \times \text{number of digits}$. It assumes the two costs are symmetric and both linear.</p>
+
+<h3 id="slm017-s-asymmetry">The two costs are not symmetric</h3>
+<table class="nb-table">
+  <thead><tr><th>Cost</th><th>Charged for</th><th>Grows how?</th></tr></thead>
+  <tbody>
+    <tr><td>Vocabulary size $V$</td><td>embedding parameters</td><td>linear in $V$</td></tr>
+    <tr><td>Sequence length $n$</td><td>attention compute</td><td>quadratic in $n$</td></tr>
+  </tbody>
+</table>
+<div class="nb-callout">Because sequence length is punished quadratically and vocabulary only linearly, the optimum shifts hard toward large vocabularies. Not 2.718 — tens of thousands.</div>
+
+<h3 id="slm017-s-zipf">The second asymmetry: Zipf</h3>
+<p>Digits are roughly uniform in frequency, but token frequencies follow a brutal Zipf distribution — "the" is millions of times more common than "acetabulum". Uniform-base mathematics does not apply to non-uniform symbols.</p>
+<p>Which drops you right back into entropy coding — Huffman's home territory. The first instinct about Huffman keeps being relevant.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Does the base-e result apply to tokenization?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Follow-up</div>
+      <div class="spark-text">If not e, can we derive the perfect base for tokenization mathematically — and make it our own constant? → <a href="#slm018">worked here</a>.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm017"></div>

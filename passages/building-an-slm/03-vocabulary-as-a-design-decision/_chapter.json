@@ -1,0 +1,107 @@
+{
+  "title": "Vocabulary as a Design Decision",
+  "passages": [
+    {
+      "id": "slm009",
+      "no": 9,
+      "title": "What Vocabulary Size Costs",
+      "tags": [
+        "trade-offs",
+        "parameters",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm007",
+        "slm018",
+        "slm019"
+      ],
+      "sections": [
+        {
+          "id": "slm009-s-embed-params",
+          "title": "Embedding parameters"
+        },
+        {
+          "id": "slm009-s-attention",
+          "title": "Attention cost"
+        },
+        {
+          "id": "slm009-s-context",
+          "title": "Context window"
+        },
+        {
+          "id": "slm009-s-undertrained",
+          "title": "Rare-token undertraining"
+        },
+        {
+          "id": "slm009-s-landing",
+          "title": "The typical landing zone"
+        }
+      ]
+    },
+    {
+      "id": "slm010",
+      "no": 10,
+      "title": "Why You Cannot Reshuffle a Vocabulary",
+      "tags": [
+        "vocabulary surgery",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm007",
+        "slm011"
+      ],
+      "sections": [
+        {
+          "id": "slm010-s-mechanism",
+          "title": "Follow the mechanism"
+        },
+        {
+          "id": "slm010-s-append",
+          "title": "Appending is fine, reshuffling is fatal"
+        }
+      ]
+    },
+    {
+      "id": "slm011",
+      "no": 11,
+      "title": "Vocabulary Extension, Formally",
+      "tags": [
+        "domain adaptation",
+        "Day 1"
+      ],
+      "date": "2026-07-27",
+      "links": [
+        "slm010",
+        "slm004"
+      ],
+      "sections": [
+        {
+          "id": "slm011-s-setup",
+          "title": "The setup"
+        },
+        {
+          "id": "slm011-s-steps",
+          "title": "The seven steps"
+        },
+        {
+          "id": "slm011-s-init",
+          "title": "Initialising the new rows"
+        },
+        {
+          "id": "slm011-s-two-stage",
+          "title": "Two-stage training"
+        },
+        {
+          "id": "slm011-s-risks",
+          "title": "Risks"
+        },
+        {
+          "id": "slm011-s-for-us",
+          "title": "What this means for our project"
+        }
+      ]
+    }
+  ]
+}

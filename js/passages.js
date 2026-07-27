@@ -44,6 +44,8 @@ window.NBPassages = (() => {
         for (let i = 0; i < chapter.passages.length; i++) {
           const pm = chapter.passages[i];
           pm._subjectDir = subjectDir;
+          pm._chapterSlug = chSlug;
+          pm._chapterTitle = chapter.title;
           pm._htmlPath = PASSAGES_ROOT + subjectDir + '/' + chSlug + '/' + pm.id + '.html';
           allPassages.push(pm);
 
@@ -136,6 +138,11 @@ window.NBPassages = (() => {
     }
   }
 
+  /**
+   * Builds the hierarchical index:
+   *   Subject  ▸  Chapter  ▸  Passage  ▸  Subtopic
+   * Every level above a passage is a collapsible dropdown.
+   */
   function buildIndex() {
     const box = document.getElementById('fl-index');
     if (!box) return;
@@ -155,7 +162,7 @@ window.NBPassages = (() => {
       subj.className = 'index-subject';
       subj.innerHTML = '<span class="caret">▶</span>'
         + '<span class="subj-title">' + subjectTitle + '</span>'
-        + '<span class="subj-count">' + totalPassages + ' passages</span>';
+        + '<span class="subj-count">' + chapters.length + ' chapters · ' + totalPassages + ' passages</span>';
       box.appendChild(subj);
 
       const chaptersDiv = document.createElement('div');
@@ -164,19 +171,67 @@ window.NBPassages = (() => {
       for (const ch of chapters) {
         const chHead = document.createElement('div');
         chHead.className = 'index-chapter';
-        chHead.textContent = ch._chapterLabel + ' — ' + ch.title;
+        chHead.innerHTML = '<span class="caret">▶</span>'
+          + '<span class="ch-label">' + ch._chapterLabel + '</span>'
+          + '<span class="ch-title">' + ch.title + '</span>'
+          + '<span class="ch-count">' + ch.passages.length + '</span>';
         chaptersDiv.appendChild(chHead);
 
+        const passagesDiv = document.createElement('div');
+        passagesDiv.className = 'index-passages';
+
         for (const pm of ch.passages) {
+          const sections = pm.sections || [];
+
+          const row = document.createElement('div');
+          row.className = 'index-passage-row';
+
+          const sub = document.createElement('span');
+          sub.className = 'sub-caret';
+          sub.textContent = sections.length ? '▸' : '';
+
           const a = document.createElement('a');
           a.href = '#' + pm.id;
           a.className = 'index-passage';
           a.innerHTML = '<span class="pass-title">' + pm.title + '</span>'
             + '<span class="pass-dots"></span>'
-            + '<span class="pass-meta">' + pm.tags[0] + ' · №' + pm.no + '</span>';
+            + '<span class="pass-meta">' + (pm.tags[0] || '') + ' · №' + pm.no + '</span>';
           a.addEventListener('click', () => loadPassageById(pm.id));
-          chaptersDiv.appendChild(a);
+
+          row.appendChild(sub);
+          row.appendChild(a);
+          passagesDiv.appendChild(row);
+
+          if (sections.length) {
+            const subsDiv = document.createElement('div');
+            subsDiv.className = 'index-subtopics';
+            for (const sec of sections) {
+              const sa = document.createElement('a');
+              sa.href = '#' + sec.id;
+              sa.className = 'index-subtopic';
+              sa.textContent = sec.title;
+              sa.addEventListener('click', (e) => {
+                e.preventDefault();
+                jumpToSection(pm.id, sec.id);
+              });
+              subsDiv.appendChild(sa);
+            }
+            passagesDiv.appendChild(subsDiv);
+
+            sub.onclick = (e) => {
+              e.stopPropagation();
+              const open = subsDiv.classList.toggle('open');
+              sub.classList.toggle('open', open);
+            };
+          }
         }
+
+        chaptersDiv.appendChild(passagesDiv);
+
+        chHead.onclick = () => {
+          const open = passagesDiv.classList.toggle('open');
+          chHead.classList.toggle('open', open);
+        };
       }
 
       box.appendChild(chaptersDiv);
@@ -186,6 +241,27 @@ window.NBPassages = (() => {
         subj.classList.toggle('open', isOpen);
       };
     }
+
+    wireIndexControls();
+  }
+
+  function wireIndexControls() {
+    const expand = document.getElementById('fl-index-expand');
+    const collapse = document.getElementById('fl-index-collapse');
+    const sel = '.index-subject, .index-chapters, .index-chapter, .index-passages, .index-subtopics, .sub-caret';
+    if (expand) expand.onclick = () => document.querySelectorAll(sel).forEach(el => el.classList.add('open'));
+    if (collapse) collapse.onclick = () => document.querySelectorAll(sel).forEach(el => el.classList.remove('open'));
+  }
+
+  /** Loads a passage if needed, then scrolls to one of its subtopic anchors. */
+  function jumpToSection(passageId, anchorId) {
+    loadPassageById(passageId);
+    let tries = 0;
+    (function attempt() {
+      if (document.getElementById(anchorId)) { NBNav.jump(anchorId); return; }
+      if (++tries > 50) { NBNav.jump(passageId); return; }
+      setTimeout(attempt, 60);
+    })();
   }
 
   function buildRailItems() {

@@ -1,8 +1,0 @@
-{
-  "title": "Search Algorithms",
-  "passages": [
-    { "id": "ai001", "title": "Uninformed Search", "no": 1, "tags": ["AI", "search"], "links": ["ai002"] },
-    { "id": "ai002", "title": "Informed Search (A*)", "no": 2, "tags": ["AI", "search"], "links": ["ai003"] },
-    { "id": "ai003", "title": "Adversarial Search (α-β Pruning)", "no": 3, "tags": ["AI", "search"], "links": ["ai002"] }
-  ]
-}

@@ -1,0 +1,52 @@
+<h2>Vocabulary Extension, Formally</h2>
+<div class="passage-meta">№ 11 · building an SLM · domain adaptation</div>
+
+<h3 id="slm011-s-setup">The setup</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">A</span> base model with vocabulary size $V_0$ and embedding matrix $E \in \mathbb{R}^{V_0 \times d}$. You want to add $k$ domain tokens.</p>
+
+<h3 id="slm011-s-steps">The seven steps</h3>
+<ol class="nb-steps">
+  <li><strong>Candidate generation.</strong> Train an auxiliary BPE tokenizer on your domain corpus. Its vocabulary contains domain-frequent pieces.</li>
+  <li><strong>Filtering.</strong> Keep a candidate $t$ only if it is not already in $V_0$; its frequency in the domain corpus exceeds a threshold; and adding it measurably reduces total token count on a held-out domain sample.</li>
+  <li><strong>Append.</strong> Assign IDs $V_0,\ V_0+1,\ \ldots,\ V_0+k-1$. Never renumber existing IDs. Every old ID keeps its meaning.</li>
+  <li><strong>Extend the merge rules.</strong> This step gets forgotten and it is fatal if you skip it. Adding "acetabulum" to the vocabulary list does nothing on its own — the encoder produces tokens by replaying merge rules. Without a rule that merges <code>"acet"</code>+<code>"ab"</code>+<code>"ulum"</code>, the new token is unreachable. It exists and is never emitted.</li>
+  <li><strong>Grow the embedding matrix.</strong> New $E' \in \mathbb{R}^{(V_0+k) \times d}$. Copy rows $0 \ldots V_0-1$ unchanged. Do the same for the output head, which is often weight-tied to $E$.</li>
+  <li><strong>Initialise the new rows.</strong> See below — this choice matters a lot.</li>
+  <li><strong>Two-stage training.</strong> See below.</li>
+</ol>
+
+<h3 id="slm011-s-init">Initialising the new rows</h3>
+<table class="nb-table">
+  <thead><tr><th>Method</th><th>Description</th><th>Quality</th></tr></thead>
+  <tbody>
+    <tr><td>Random</td><td>Sample from $N(0, \sigma)$ matching existing rows</td><td>Poor — model must learn from nothing</td></tr>
+    <tr><td>Mean embedding</td><td>Average of all $V_0$ existing rows</td><td>Safe, neutral</td></tr>
+    <tr><td>Mean-subword</td><td>Average of the pieces the new token replaces: <code>E'["acetabulum"] = mean(E["acet"], E["ab"], E["ulum"])</code></td><td>Best simple option</td></tr>
+  </tbody>
+</table>
+<p>Mean-subword works because it starts the new token where the model already thinks that string lives. Day-zero performance is roughly unchanged instead of degraded.</p>
+
+<h3 id="slm011-s-two-stage">Two-stage training</h3>
+<ul>
+  <li><strong>Stage A</strong> — freeze the entire model, train only the new embedding rows. The new tokens settle into the existing space without disturbing anything learned.</li>
+  <li><strong>Stage B</strong> — unfreeze, continue pretraining on domain data at a low learning rate.</li>
+</ul>
+
+<h3 id="slm011-s-risks">Risks</h3>
+<p>Catastrophic forgetting of general ability — mitigate by mixing general data into Stage B. Tokenizer/model version mismatch in deployment. And if the base model had weight-tied embeddings, you must extend both sides consistently.</p>
+
+<h3 id="slm011-s-for-us">What this means for our project</h3>
+<div class="nb-callout">We are training from scratch, so we get to pick the vocabulary at the start. Vocabulary extension is what you would do to <em>someone else's</em> model. Worth knowing, not on our critical path.</div>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">How exactly does vocabulary addition work? Walk through it formally and comprehensively.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm011"></div>

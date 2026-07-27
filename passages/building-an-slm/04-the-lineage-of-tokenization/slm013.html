@@ -1,0 +1,38 @@
+<h2>From Compression to Language</h2>
+<div class="passage-meta">№ 13 · building an SLM · history</div>
+
+<h3 id="slm013-s-gage">BPE was a compression algorithm</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">P</span>hilip Gage published Byte Pair Encoding in 1994 — in <em>The C Users Journal</em>, as a data compression technique. Nothing to do with language.</p>
+
+<h3 id="slm013-s-borrowing">The 2015 borrowing</h3>
+<p>In 2015, Sennrich, Haddow and Birch published <em>Neural Machine Translation of Rare Words with Subword Units</em>, and did something clever: they ran a compression algorithm on text and used its output as a vocabulary. The rare-word problem largely dissolved.</p>
+<div class="nb-callout">This is the origin of everything in this chapter.</div>
+
+<h3 id="slm013-s-spread">How it spread</h3>
+<ul>
+  <li><strong>WordPiece</strong> (Schuster &amp; Nakajima, 2012, for Japanese/Korean voice search; later used in BERT) — same idea, but merges by likelihood improvement rather than raw frequency.</li>
+  <li><strong>SentencePiece</strong> (Kudo &amp; Richardson, 2018) — treats input as a raw character stream including spaces, so no language-specific pre-tokenization is needed at all. Truly language-agnostic.</li>
+  <li><strong>Unigram LM</strong> (Kudo, 2018) — starts with a huge vocabulary and prunes downward instead of merging upward.</li>
+  <li><strong>Byte-level BPE</strong> (GPT-2, 2019) — dropped the character floor to a byte floor. <code>&lt;UNK&gt;</code> became mathematically impossible.</li>
+</ul>
+
+<h3 id="slm013-s-unsettled">And it is not settled</h3>
+<p>There is active research on removing tokenization entirely — ByT5, MegaByte, Byte Latent Transformer. Tokenization is a compression hack we have never quite escaped, and everyone knows it.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Tell the whole story of tokenization — why and from where did it come?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Rabbit hole</div>
+      <div class="spark-text">Tokenizer-free models — ByT5, MegaByte, Byte Latent Transformer. Worth a passage of their own.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm013"></div>

@@ -1,0 +1,34 @@
+{
+  "title": "Anatomy Interlude",
+  "passages": [
+    {
+      "id": "slm021",
+      "no": 21,
+      "title": "The Acetabulum",
+      "tags": [
+        "anatomy",
+        "etymology",
+        "Day 1"
+      ],
+      "date": "2026-07-27",
+      "links": [
+        "slm002",
+        "slm015"
+      ],
+      "sections": [
+        {
+          "id": "slm021-s-socket",
+          "title": "The hip socket"
+        },
+        {
+          "id": "slm021-s-vinegar",
+          "title": "A little vinegar cup"
+        },
+        {
+          "id": "slm021-s-accident",
+          "title": "The accident"
+        }
+      ]
+    }
+  ]
+}

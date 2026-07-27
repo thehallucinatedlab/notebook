@@ -1,0 +1,23 @@
+<h2>Why You Cannot Reshuffle a Vocabulary</h2>
+<div class="passage-meta">№ 10 · building an SLM · vocabulary surgery</div>
+
+<h3 id="slm010-s-mechanism">Follow the mechanism</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>oken ID 22240 means <code>" fem"</code>, and row 22240 of the embedding table holds everything the model learned about <code>" fem"</code>. Now suppose you rebuild the vocabulary and ID 22240 becomes <code>" ren"</code>. The model looks up row 22240 and confidently retrieves knowledge about femurs while reading about kidneys.</p>
+<div class="nb-callout">Every ID shifts. The model does not degrade — it becomes noise.</div>
+
+<h3 id="slm010-s-append">Appending is fine, reshuffling is fatal</h3>
+<p>There is a weaker and very useful operation: <strong>vocabulary extension</strong>. Keep IDs 0–31,999 exactly as they are. Append new tokens at 32,000 and above. Add fresh rows to the embedding table, initialise them — usually as the mean of existing embeddings, or from the pieces the new token replaces — then train just those rows on domain data.</p>
+<p>This is standard practice. It is how people adapt English models to Hindi, or general models to medicine. The full procedure is in <a href="#slm011">Vocabulary Extension, Formally</a>.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">What if we could change the vocabulary afterwards?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm010"></div>

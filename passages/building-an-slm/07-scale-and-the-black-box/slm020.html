@@ -1,0 +1,51 @@
+<h2>Morphemes, Human Curation, and the Black Box</h2>
+<div class="passage-meta">№ 20 · building an SLM · morphology</div>
+
+<h3 id="slm020-s-vs">BPE against morphology</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">M</span>orphology is the study of meaningful word-parts — <em>acetabul-um</em>, <em>fem-oral</em>, <em>cardi-o-vascul-ar</em>. Syllabification (Wikipedia's <em>fe·mur</em>) is a related linguistic decomposition.</p>
+<p>The relationship to BPE is <strong>coincidental overlap, not shared design</strong>. BPE is purely statistical. It has no concept of meaning, roots, or syllables. But morphemes are frequently recurring strings — that is what makes them morphemes — so BPE often lands on them by accident.</p>
+
+<h3 id="slm020-s-exists">It exists, and it mostly loses</h3>
+<p>Morphology-aware tokenizers are a live research area: Morfessor, MorphPiece, FLOTA. The results are mostly disappointing. Compression gets worse, because linguistically correct splits are longer than frequency-optimal ones, and downstream quality is flat or slightly down. The model appears to care about statistical regularity more than linguistic correctness.</p>
+
+<h3 id="slm020-s-wins">Where it genuinely wins</h3>
+<ul>
+  <li><strong>Numbers.</strong> Forcing digits to tokenize individually (<code>"1234"</code> → <code>1 2 3 4</code>) measurably improves arithmetic. Modern models do this deliberately.</li>
+  <li><strong>Morphologically rich languages</strong> — Turkish, Finnish, Tamil.</li>
+  <li><strong>Character-level tasks</strong> — spelling, rhyming, counting letters.</li>
+</ul>
+
+<h3 id="slm020-s-proposal">The two-stage curation proposal</h3>
+<p>The proposal: run BPE statistically first, then have a human inspect the pieces, decide which are worth treating as meaningful, and hand back a curated list the tokenizer must snap to.</p>
+<p>This is real, and it is deployed. It is called <em>pre-tokenization rules plus curated vocabulary injection</em>. Digit-splitting is exactly that. Medical and legal domain adaptations curate term lists in exactly the filtering step of <a href="#slm011">vocabulary extension</a>.</p>
+
+<h3 id="slm020-s-blackbox">Why it will not open the black box</h3>
+<p>On the interpretability claim, the honest answer is that it will not help much. If "acetabulum" is a single clean morpheme-aligned token, you have a tidier input — but what the model does with it is still 32 layers of matrix multiplication that you cannot read.</p>
+<div class="nb-callout">Interpretability lives in embeddings, attention patterns, and circuits. Cleaning the input does not illuminate the machine. See <a href="#slm008">Tokenization Carries No Meaning</a>.</div>
+<p>There is also a scaling objection: the human step does not generalise. Curating anatomy terms is feasible. Curating for 100 languages across all domains is not. BPE's whole virtue is that it needs zero linguistic knowledge.</p>
+
+<h3 id="slm020-s-verdict">Verdict</h3>
+<p>For a domain-specific anatomy SLM — which is exactly what we are building — a curated term list on top of statistical BPE is a good, practical idea worth trying in Phase 1. What we would genuinely gain is consistency, better rare-term handling, and easier debugging of inputs. Just not the black-box prize.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Idea</div>
+      <div class="spark-text">What if we enforce the tokenizer to snap to meaningful Latin tokens? Using morphology and syllabification we could form morphemes and make it better.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Idea</div>
+      <div class="spark-text">A two-part system: let BPE do the statistical pass, then a human decides which statistical pieces are worth treating as meaningful, and hands that curated vocabulary back to the model to snap to. Might it help with the black box problem?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">To try</div>
+      <div class="spark-text">Phase 1 experiment — curated anatomy term list layered on statistical BPE. Measure token count and rare-term handling against plain BPE.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm020"></div>

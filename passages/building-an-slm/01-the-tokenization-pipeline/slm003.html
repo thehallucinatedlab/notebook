@@ -1,0 +1,40 @@
+<h2>Merge Rules, Precisely</h2>
+<div class="passage-meta">№ 3 · building an SLM · merge rules</div>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">A</span> merge rule is one line: <em>whenever you see this pair adjacent, glue it.</em> The vocabulary is a set; the merge rules are an <strong>ordered list</strong>, and the order is everything.</p>
+
+<h3 id="slm003-s-one-rule">What one rule looks like</h3>
+<p>Each rule names exactly two symbols. Applying it replaces every adjacent occurrence of that pair with a single new symbol, which later rules can then merge again. Tokens are built out of earlier tokens.</p>
+
+<h3 id="slm003-s-real-file">A real merges.txt</h3>
+<p>These are the first lines of the merge file GPT-2 ships:</p>
+<pre class="nb-block">#version: 0.2
+Ġ t
+Ġ a
+h e
+i n
+r e
+o n
+Ġt he</pre>
+<p><code>Ġ</code> is how a leading space is written. Line 1 is merge #1 — the very first merge BPE ever made on that corpus. Line 7 shows compounding: <code>Ġt</code> (from line 1) + <code>he</code> (from line 3) → <code>Ġthe</code>.</p>
+
+<h3 id="slm003-s-rank">Rank decides everything</h3>
+<p>Encoding replays these in order. Take the word <code>there</code>:</p>
+<pre class="nb-block">start:                    t  h  e  r  e
+rule "h e" (rank 3):      t  he r  e
+rule "r e" (rank 5):      t  he re
+rule "the" (if it exists) → depends on ranks
+result:                   "the" "re"   or   "t" "here"</pre>
+<div class="nb-callout">Which one you get depends purely on which rule has the lower rank number — which merge BPE discovered first during training. That is the entire mechanism that decides where token boundaries land. Not grammar. Not meaning. Merge order.</div>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">What specifically is a merge rule? Give an example.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm003"></div>

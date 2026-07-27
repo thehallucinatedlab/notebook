@@ -1,0 +1,48 @@
+<h2>Five Practice Problems</h2>
+<div class="passage-meta">№ 16 · building an SLM · practice</div>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">W</span>ork them without looking anything up. Guessing wrong is fine and useful here.</p>
+
+<h3 id="slm016-s-p1">P1 — Run the merges</h3>
+<p>Corpus: <code>bat ×4</code>, <code>bats ×3</code>, <code>batting ×2</code>, <code>cat ×5</code>, <code>cats ×2</code>.</p>
+<p>Perform the first four merges. Show pair counts at each step and state which merge wins.</p>
+
+<h3 id="slm016-s-p2">P2 — Encode with given rules</h3>
+<p>Merge rules, in rank order:</p>
+<pre class="nb-block">1. e s
+2. es t
+3. b a
+4. ba t
+5. t i
+6. ti n
+7. tin g</pre>
+<p>Encode the word <code>batting</code>. Then encode <code>besting</code>. Careful — rank order decides, not what looks natural.</p>
+
+<h3 id="slm016-s-p3">P3 — The specialist tokenizer</h3>
+<p>A tokenizer trained purely on anatomy textbooks. Estimate roughly how many tokens each of these becomes, and explain the pattern:</p>
+<pre class="nb-block">"The femur articulates with the acetabulum"
+"I went to the shop yesterday"</pre>
+<p>State what this tells you about the cost of a specialist tokenizer.</p>
+
+<h3 id="slm016-s-p4">P4 — Vocabulary maths</h3>
+<p>Model: $d_{\text{model}} = 512$, non-embedding parameters = 40M.</p>
+<ol class="nb-steps">
+  <li>Embedding parameters at $V = 8{,}000$? At $V = 32{,}000$? At $V = 128{,}000$?</li>
+  <li>At which $V$ does the embedding table exceed the rest of the model?</li>
+  <li>Which $V$ would you choose for an anatomy SLM, and why?</li>
+</ol>
+
+<h3 id="slm016-s-p5">P5 — The trap</h3>
+<p>Two tokenizers have the same vocabulary set but the merge rules listed in a different order. Do they produce the same tokenization of a given sentence? Justify. If not, give a concrete word where they differ.</p>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">To do</div>
+      <div class="spark-text">Answers to be worked by hand and marked before Day 2.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm016"></div>

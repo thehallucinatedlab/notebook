@@ -1,0 +1,62 @@
+<h2>Why Tokens Become Numbers</h2>
+<div class="passage-meta">№ 6 · building an SLM · encoding</div>
+
+<h3 id="slm006-s-cannot-multiply">A network cannot multiply a word</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">A</span> neural network is arithmetic on vectors of decimals. It cannot consume the string "femur" — there is no such thing as multiplying a matrix by a word.</p>
+
+<h3 id="slm006-s-address">An ID is an address, not a value</h3>
+<pre class="nb-block">" fem"  →  22240  →  go to row 22240  →  [0.03, -0.71, ...]  →  THIS enters the model</pre>
+<p>The number 22240 is never added, multiplied, or compared to anything. It is a house number. The model never "sees" 22240 at all — it sees the 768 decimals living at that address.</p>
+<div class="nb-callout">This is why the fact that <code>" fem"</code> is 22240 and <code>"ur"</code> is 333 implies nothing — not that one is bigger, or earlier, or more important. Shuffle all the IDs <em>before</em> training and you would get an identical model. (Shuffling them <em>after</em> is fatal — see <a href="#slm010">Why You Cannot Reshuffle a Vocabulary</a>.)</div>
+
+<h3 id="slm006-s-ascii">Why not just use ASCII?</h3>
+<p>ASCII is not rejected — it is the starting point. Byte-level BPE literally begins with the 256 byte values, of which ASCII is the first 128, and merges upward from there. The real question is why we do not <em>stop</em> at ASCII:</p>
+<pre class="nb-block">ASCII only:   "articulates"  →  a r t i c u l a t e s     (11 tokens)
+BPE:          "articulates"  →  " artic" "ulates"          (2 tokens)</pre>
+<p>Eleven tokens versus two. Attention is quadratic in length, so that is roughly 30× the compute for the same sentence. ASCII is a perfectly valid vocabulary. It is just the cheapest-symbols, longest-sequences corner of the trade-off — and it is the wrong corner.</p>
+
+<h3 id="slm006-s-encode">The full pipeline, end to end</h3>
+<pre class="nb-block">ENCODE
+
+"The femur articulates."
+  ↓ pre-tokenize (split on whitespace/punctuation boundaries)
+["The", " femur", " articulates", "."]
+  ↓ convert each to raw bytes
+[84,104,101] [32,102,101,109,117,114] ...
+  ↓ apply merge rules in learned order
+["The", " fem", "ur", " artic", "ulates", "."]
+  ↓ vocabulary lookup  (Table 1)
+[464, 22240, 333, 42062, 15968, 13]
+  ↓ embedding lookup   (Table 2)
+[[0.03,...], [0.44,...], [-0.12,...], ...]
+  ↓
+MODEL</pre>
+
+<h3 id="slm006-s-decode">Decoding</h3>
+<pre class="nb-block">model outputs a probability for every one of 32,000 IDs
+  ↓ pick one → 333
+  ↓ reverse vocabulary lookup
+"ur"
+  ↓ concatenate onto the output string
+"...fem" + "ur" → "...femur"</pre>
+<p>Note that the whitespace is stored <em>inside</em> the token — <code>" fem"</code> carries its own leading space. That is how the text reassembles perfectly with no separator logic, which is what makes the round trip lossless.</p>
+
+<div class="diagram-container" data-diagram="slm006"></div>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Why do tokens become numbers at all?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">Letters already have ASCII numbers. Why not just use those instead of token IDs?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm006"></div>

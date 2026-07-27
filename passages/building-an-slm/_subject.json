@@ -1,0 +1,13 @@
+{
+  "title": "Building a Small Language Model",
+  "chapters": [
+    "01-the-tokenization-pipeline",
+    "02-from-text-to-numbers",
+    "03-vocabulary-as-a-design-decision",
+    "04-the-lineage-of-tokenization",
+    "05-working-the-algorithm",
+    "06-the-mathematics-of-vocabulary-size",
+    "07-scale-and-the-black-box",
+    "08-anatomy-interlude"
+  ]
+}

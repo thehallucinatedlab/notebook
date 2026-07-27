@@ -1,7 +1,0 @@
-{
-  "title": "Pushdown Automata & Turing Machines",
-  "passages": [
-    { "id": "to003", "title": "Pushdown Automata", "no": 3, "tags": ["ToC", "automata"], "links": ["to004"] },
-    { "id": "to004", "title": "Turing Machines & the Church-Turing Thesis", "no": 4, "tags": ["ToC", "computability"], "links": ["to007"] }
-  ]
-}

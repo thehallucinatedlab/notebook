@@ -3,7 +3,7 @@
  * Uses device-based auth. Edit controls appear automatically for registered devices.
  */
 window.NBAdmin = (() => {
-  const REPO = 'TheQMLGuy/my-notebook';
+  const REPO = 'thehallucinatedlab/notebook';
   const BRANCH = 'main';
   let passMeta = {};
 

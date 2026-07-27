@@ -1,0 +1,105 @@
+{
+  "title": "From Text to Numbers",
+  "passages": [
+    {
+      "id": "slm006",
+      "no": 6,
+      "title": "Why Tokens Become Numbers",
+      "tags": [
+        "encoding",
+        "decoding",
+        "Day 1"
+      ],
+      "date": "2026-07-27",
+      "links": [
+        "slm003",
+        "slm007",
+        "slm005"
+      ],
+      "sections": [
+        {
+          "id": "slm006-s-cannot-multiply",
+          "title": "A network cannot multiply a word"
+        },
+        {
+          "id": "slm006-s-address",
+          "title": "An ID is an address, not a value"
+        },
+        {
+          "id": "slm006-s-ascii",
+          "title": "Why not just use ASCII?"
+        },
+        {
+          "id": "slm006-s-encode",
+          "title": "The full pipeline, end to end"
+        },
+        {
+          "id": "slm006-s-decode",
+          "title": "Decoding"
+        }
+      ]
+    },
+    {
+      "id": "slm007",
+      "no": 7,
+      "title": "Two Tables: The Vocabulary and the Embedding Matrix",
+      "tags": [
+        "embeddings",
+        "lookup table",
+        "Day 1"
+      ],
+      "date": "2026-07-27",
+      "links": [
+        "slm006",
+        "slm009"
+      ],
+      "sections": [
+        {
+          "id": "slm007-s-table-1",
+          "title": "Table 1 — the vocabulary"
+        },
+        {
+          "id": "slm007-s-table-2",
+          "title": "Table 2 — the embedding matrix"
+        },
+        {
+          "id": "slm007-s-which",
+          "title": "Which table gets matched?"
+        },
+        {
+          "id": "slm007-s-reset",
+          "title": "Does anything reset between messages?"
+        }
+      ]
+    },
+    {
+      "id": "slm008",
+      "no": 8,
+      "title": "Tokenization Carries No Meaning",
+      "tags": [
+        "meaning",
+        "embeddings",
+        "Day 1"
+      ],
+      "date": "2026-07-26",
+      "links": [
+        "slm007",
+        "slm020"
+      ],
+      "sections": [
+        {
+          "id": "slm008-s-honest",
+          "title": "The honest answer"
+        },
+        {
+          "id": "slm008-s-warm-start",
+          "title": "A warm start, not knowledge"
+        },
+        {
+          "id": "slm008-s-where-meaning",
+          "title": "Where meaning actually lives"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<h2>Worked Example — cardio, cardiac, carditis</h2>
+<div class="passage-meta">№ 15 · building an SLM · worked example</div>
+
+<h3 id="slm015-s-corpus">The corpus</h3>
+<pre class="nb-block">cardio ×3      cardiac ×2      carditis ×1</pre>
+<pre class="nb-block">c a r d i o      ×3
+c a r d i a c    ×2
+c a r d i t i s  ×1</pre>
+
+<h3 id="slm015-s-counts">Pair counts</h3>
+<pre class="nb-block">(c,a)=6   (a,r)=6   (r,d)=6   (d,i)=6   (i,o)=3
+(i,a)=2   (i,t)=1   (a,c)=2   (t,i)=1   (i,s)=1</pre>
+
+<h3 id="slm015-s-merges">Five merges</h3>
+<p><strong>Merge 1:</strong> <code>c</code>+<code>a</code> → <code>ca</code> (6)<br>
+<strong>Merge 2:</strong> <code>ca</code>+<code>r</code> → <code>car</code> (6)<br>
+<strong>Merge 3:</strong> <code>car</code>+<code>d</code> → <code>card</code> (6)<br>
+<strong>Merge 4:</strong> <code>card</code>+<code>i</code> → <code>cardi</code> (6)<br>
+<strong>Merge 5:</strong> <code>cardi</code>+<code>o</code> → <code>cardio</code> (3)</p>
+<pre class="nb-block">cardio       ×3
+cardi a c    ×2
+cardi t i s  ×1</pre>
+
+<h3 id="slm015-s-root">A Greek root out of pure counting</h3>
+<div class="nb-callout"><code>cardi</code> — the Greek root for heart — fell out of pure counting. The algorithm has no idea what a heart is. It counted pairs.</div>
+<p>This is the same thing that produced <code>fem</code> in <a href="#slm002">the anatomy run</a>, and it is the honest version of the morpheme intuition: BPE stumbles into morphemes because morphemes are, by their nature, frequently recurring strings. It also often produces splits that make a linguist wince:</p>
+<pre class="nb-block">"acetabulum"   →  "acet" "ab" "ulum"     (accidentally morpheme-ish ✓)
+"anesthetist"  →  "anes" "thet" "ist"    (meaningless middle ✗)</pre>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Idea</div>
+      <div class="spark-text">If BPE lands on morphemes by accident, what if we forced it to snap to meaningful Latin and Greek roots? → <a href="#slm020">taken up here</a>.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm015"></div>

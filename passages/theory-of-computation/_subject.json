@@ -1,4 +1,0 @@
-{
-  "title": "Theory of Computation",
-  "chapters": ["01-finite-automata", "02-pushdown-and-turing", "03-automata-with-output", "04-infinite-automata-and-complexity"]
-}

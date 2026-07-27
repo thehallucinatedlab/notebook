@@ -1,0 +1,30 @@
+<h2>Tokenization Carries No Meaning</h2>
+<div class="passage-meta">№ 8 · building an SLM · meaning</div>
+
+<h3 id="slm008-s-honest">The honest answer</h3>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">H</span>ow does the machine know the meaning of a word it has never seen? It does not. Tokenization carries zero meaning.</p>
+<p>Splitting "acetabulum" into <code>"acet" "ab" "ulum"</code> tells the model nothing about hip sockets. Tokenization is pure bookkeeping — chopping and numbering. Meaning does not live here.</p>
+
+<h3 id="slm008-s-warm-start">A warm start, not knowledge</h3>
+<p>What the pieces buy you is a warm start. The token <code>"ulum"</code> has appeared in thousands of other Latin anatomical terms during training, so the model has learned statistical associations for it — it tends to show up in formal anatomical contexts. That is a nudge in the right direction, not understanding.</p>
+
+<h3 id="slm008-s-where-meaning">Where meaning actually lives</h3>
+<div class="nb-callout">Actual meaning comes from the next two things: <strong>embeddings</strong>, where each token ID becomes a vector, and <strong>attention</strong>, where tokens read each other in context. This is precisely the boundary between Day 1 and Day 2.</div>
+
+<div class="spark-section">
+  <div class="spark-title">SPARKS</div>
+  <div class="spark-grid">
+    <div class="spark-item">
+      <div class="spark-label">Question</div>
+      <div class="spark-text">How does the machine know the meaning of a word it has never seen?</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+    <div class="spark-item">
+      <div class="spark-label">Next</div>
+      <div class="spark-text">Day 2 — embeddings, then attention.</div>
+      <button class="spark-promote">Promote to Passage</button>
+    </div>
+  </div>
+</div>
+<div class="artifact-container"></div>
+<div class="bound" id="bound-slm008"></div>

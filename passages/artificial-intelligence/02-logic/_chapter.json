@@ -1,7 +1,0 @@
-{
-  "title": "Logic",
-  "passages": [
-    { "id": "ai004", "title": "Propositional Logic", "no": 4, "tags": ["AI", "logic"], "links": ["ai005"] },
-    { "id": "ai005", "title": "Predicate Logic", "no": 5, "tags": ["AI", "logic"], "links": ["ai004", "ai007"] }
-  ]
-}
