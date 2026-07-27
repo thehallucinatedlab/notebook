@@ -3,7 +3,7 @@
 <p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">B</span>yte-Pair Encoding is the algorithm that builds the vocabulary in <a href="#slm001">Phase A</a>. It does not know grammar, meaning, or roots. It counts.</p>
 
 <h3 id="slm002-s-huffman">Close to Huffman, but not Huffman</h3>
-<p>The instinct that this is Huffman coding is the right family, but the wrong algorithm.</p>
+<p>BPE sits in the same family as Huffman coding, but it is not the same algorithm.</p>
 <ul>
   <li><strong>Huffman</strong> — fixed symbol set, assigns short bit-codes to frequent symbols. It optimises <em>how you write</em> the symbols.</li>
   <li><strong>BPE</strong> — builds the symbol set itself by merging. It optimises <em>what the symbols are</em>.</li>
@@ -38,14 +38,14 @@
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">
-    <div class="spark-item">
-      <div class="spark-label">Guess</div>
-      <div class="spark-text">Is the algorithm Huffman coding?</div>
+    <div class="spark-item" data-spark-type="guess" data-spark-by="" data-spark-status="answered">
+      <div class="spark-label">Guess<span class="spark-status">answered</span></div>
+      <div class="spark-text">Is the algorithm that builds the vocabulary Huffman coding?</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
-    <div class="spark-item">
-      <div class="spark-label">Question</div>
-      <div class="spark-text">How is the end of a token decided?</div>
+    <div class="spark-item" data-spark-type="question" data-spark-by="" data-spark-status="answered">
+      <div class="spark-label">Question<span class="spark-status">answered</span></div>
+      <div class="spark-text">What decides where one token ends and the next begins?</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
   </div>

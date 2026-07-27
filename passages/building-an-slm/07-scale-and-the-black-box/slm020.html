@@ -15,12 +15,11 @@
   <li><strong>Character-level tasks</strong> — spelling, rhyming, counting letters.</li>
 </ul>
 
-<h3 id="slm020-s-proposal">The two-stage curation proposal</h3>
-<p>The proposal: run BPE statistically first, then have a human inspect the pieces, decide which are worth treating as meaningful, and hand back a curated list the tokenizer must snap to.</p>
-<p>This is real, and it is deployed. It is called <em>pre-tokenization rules plus curated vocabulary injection</em>. Digit-splitting is exactly that. Medical and legal domain adaptations curate term lists in exactly the filtering step of <a href="#slm011">vocabulary extension</a>.</p>
+<h3 id="slm020-s-proposal">The two-stage curation technique</h3>
+<p>A statistical pass followed by a human pass — BPE proposes, a person inspects the pieces and hands back a curated list the tokenizer must snap to — is real, and it is deployed. It is called <em>pre-tokenization rules plus curated vocabulary injection</em>. Digit-splitting is exactly that. Medical and legal domain adaptations curate term lists in exactly the filtering step of <a href="#slm011">vocabulary extension</a>.</p>
 
 <h3 id="slm020-s-blackbox">Why it will not open the black box</h3>
-<p>On the interpretability claim, the honest answer is that it will not help much. If "acetabulum" is a single clean morpheme-aligned token, you have a tidier input — but what the model does with it is still 32 layers of matrix multiplication that you cannot read.</p>
+<p>As an interpretability strategy, it does not help much. If "acetabulum" is a single clean morpheme-aligned token, you have a tidier input — but what the model does with it is still 32 layers of matrix multiplication that you cannot read.</p>
 <div class="nb-callout">Interpretability lives in embeddings, attention patterns, and circuits. Cleaning the input does not illuminate the machine. See <a href="#slm008">Tokenization Carries No Meaning</a>.</div>
 <p>There is also a scaling objection: the human step does not generalise. Curating anatomy terms is feasible. Curating for 100 languages across all domains is not. BPE's whole virtue is that it needs zero linguistic knowledge.</p>
 
@@ -30,19 +29,19 @@
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">
-    <div class="spark-item">
-      <div class="spark-label">Idea</div>
-      <div class="spark-text">What if we enforce the tokenizer to snap to meaningful Latin tokens? Using morphology and syllabification we could form morphemes and make it better.</div>
+    <div class="spark-item" data-spark-type="idea" data-spark-by="Divyansh" data-spark-status="open">
+      <div class="spark-label">Idea &middot; Divyansh<span class="spark-status">open</span></div>
+      <div class="spark-text">Most stored tokens carry no meaning. What if the tokenizer were made to snap to meaningful Latin roots instead, using morphology and syllabification to build genuine morphemes? It might even bear on the black-box problem.</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
-    <div class="spark-item">
-      <div class="spark-label">Idea</div>
-      <div class="spark-text">A two-part system: let BPE do the statistical pass, then a human decides which statistical pieces are worth treating as meaningful, and hands that curated vocabulary back to the model to snap to. Might it help with the black box problem?</div>
+    <div class="spark-item" data-spark-type="idea" data-spark-by="Divyansh" data-spark-status="open">
+      <div class="spark-label">Idea &middot; Divyansh<span class="spark-status">open</span></div>
+      <div class="spark-text">A two-stage system. Let BPE run statistically, as it does now. Then a human reviews the pieces it produced, decides which are worth treating as meaningful, collects those into a vocabulary of their own, and hands it back for the model to snap to.</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
-    <div class="spark-item">
-      <div class="spark-label">To try</div>
-      <div class="spark-text">Phase 1 experiment — curated anatomy term list layered on statistical BPE. Measure token count and rare-term handling against plain BPE.</div>
+    <div class="spark-item" data-spark-type="todo" data-spark-by="" data-spark-status="open">
+      <div class="spark-label">To do<span class="spark-status">open</span></div>
+      <div class="spark-text">Phase 1 experiment &mdash; a curated anatomy term list layered over statistical BPE, measured against plain BPE on token count and rare-term handling.</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
   </div>

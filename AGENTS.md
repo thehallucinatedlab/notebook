@@ -6,11 +6,28 @@ Each day's session is written up here — serially numbered, grouped by topic.
 ## Content Policy (STRICT)
 1. Only refine what is in the source notes or session transcript. Do not add concepts, examples, or explanations not present in the source.
 2. Only fix grammar — spelling, punctuation, sentence structure. Nothing more.
-3. Questions, ideas, observations, rabbit holes — anything the learner raised — goes in the spark section, not the prose.
+3. Questions, ideas, observations, rabbit holes — anything the learner raised — goes in the spark section, **never** in the prose. The prose teaches the subject; it does not narrate the conversation. No "the instinct that…", no "you asked", no restating a question before answering it.
 4. If something feels like it should be added, list it under "Explore Further" at the end of the passage.
 5. Passages must be faithful to the source. If the notes are 3 bullet points, the passage is 3 sentences.
 6. Never add extra sections, tangents, or elaborations beyond what the source contains.
 7. Spark sections are for questions, ideas, and observations. Each spark item gets a "Promote to Passage" button (admin-only).
+8. **Edit sparks into written English.** This is a book, not a transcript. Keep the substance and whose question it was; drop the spoken filler — "you know", "I get it", "and all of that stuff", false starts, repetition. One or two clean sentences.
+
+## Spark Markup
+
+```html
+<div class="spark-item" data-spark-type="question" data-spark-by="Divyansh" data-spark-status="open">
+  <div class="spark-label">Question &middot; Divyansh<span class="spark-status">open</span></div>
+  <div class="spark-text">…</div>
+  <button class="spark-promote">Promote to Passage</button>
+</div>
+```
+
+- `data-spark-type` — `question`, `guess`, `idea`, `correction`, `request`, `rabbit-hole`, `todo`, `next`.
+- `data-spark-by` — the person's name, or empty when it cannot be attributed with certainty. Never guess.
+- `data-spark-status` — `answered` if the passage it sits on resolves it, `open` if it is still live.
+
+These attributes exist so sparks can be gathered and worked through independently of the prose.
 
 ## Adding a New Day
 

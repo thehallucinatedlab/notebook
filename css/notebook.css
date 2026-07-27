@@ -218,8 +218,16 @@ article code {
 .spark-item { border-bottom: 1px solid rgba(22,21,15,0.08); padding-bottom: 12px; }
 .spark-label {
   font-family: var(--font-sc); font-size: 12px; letter-spacing: 2px;
-  color: var(--accent); margin-bottom: 4px;
+  color: var(--accent); margin-bottom: 4px; overflow: hidden;
 }
+.spark-status {
+  float: right; font-family: var(--font-sc);
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  border: 1px solid currentColor; padding: 0 5px; line-height: 15px;
+}
+.spark-item[data-spark-status="answered"] .spark-status { opacity: .4; }
+.spark-item[data-spark-status="open"] .spark-status { color: var(--ink); opacity: .85; }
+.spark-item[data-spark-status="open"] { border-bottom-color: rgba(22,21,15,0.28); }
 .spark-text {
   font-family: var(--font-body); font-size: 17px; line-height: 1.6;
   color: var(--accent-dark); font-style: italic;

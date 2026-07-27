@@ -1,6 +1,6 @@
 <h2>Two Tables: The Vocabulary and the Embedding Matrix</h2>
 <div class="passage-meta">№ 7 · building an SLM · embeddings</div>
-<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>here are two different tables in play and they do different jobs. Confusing them is the easiest mistake to make here.</p>
+<p><span style="float: left; font-size: 76px; line-height: .68; padding: 10px 12px 0 0;">T</span>wo different tables are in play, and they do different jobs.</p>
 
 <h3 id="slm007-s-table-1">Table 1 — the vocabulary</h3>
 <p>A dictionary of strings ↔ integers.</p>
@@ -39,19 +39,19 @@ row 333   →  [0.19,  0.02, -0.88, ... ]</pre>
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">
-    <div class="spark-item">
-      <div class="spark-label">Question · Pratyush</div>
-      <div class="spark-text">You convert tokens into integers and store them in a big lookup table. Is that the same thing as the vocabulary, or different?</div>
+    <div class="spark-item" data-spark-type="question" data-spark-by="Pratyush" data-spark-status="answered">
+      <div class="spark-label">Question &middot; Pratyush<span class="spark-status">answered</span></div>
+      <div class="spark-text">Tokens are turned into integers and held in a large lookup table. Is that table the vocabulary, or something else?</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
-    <div class="spark-item">
-      <div class="spark-label">Question · Pratyush</div>
-      <div class="spark-text">When you compare vocabulary and tokens, are you comparing the lookup table against the vocabulary?</div>
+    <div class="spark-item" data-spark-type="question" data-spark-by="Pratyush" data-spark-status="answered">
+      <div class="spark-label">Question &middot; Pratyush<span class="spark-status">answered</span></div>
+      <div class="spark-text">When text is matched, which structure is actually being compared &mdash; the lookup table or the vocabulary?</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
-    <div class="spark-item">
-      <div class="spark-label">Question · Pratyush</div>
-      <div class="spark-text">Is the lookup table temporary? As the user asks question after question, does it get reset?</div>
+    <div class="spark-item" data-spark-type="question" data-spark-by="Pratyush" data-spark-status="answered">
+      <div class="spark-label">Question &middot; Pratyush<span class="spark-status">answered</span></div>
+      <div class="spark-text">Is the lookup table temporary? Does it reset between one question and the next?</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
   </div>

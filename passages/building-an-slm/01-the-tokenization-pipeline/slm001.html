@@ -30,14 +30,14 @@
 <div class="spark-section">
   <div class="spark-title">SPARKS</div>
   <div class="spark-grid">
-    <div class="spark-item">
-      <div class="spark-label">Question</div>
-      <div class="spark-text">Does the vocabulary actually exist behind the LLM, or is it created when we ask a question?</div>
+    <div class="spark-item" data-spark-type="question" data-spark-by="" data-spark-status="answered">
+      <div class="spark-label">Question<span class="spark-status">answered</span></div>
+      <div class="spark-text">Does the vocabulary already exist behind the model, or is it built at the moment a question is asked?</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
-    <div class="spark-item">
-      <div class="spark-label">Correction</div>
-      <div class="spark-text">Subword pieces are larger than characters and smaller than words — "fem" is bigger than "f", smaller than "femur". Not "smaller than words but not smaller than characters".</div>
+    <div class="spark-item" data-spark-type="correction" data-spark-by="" data-spark-status="answered">
+      <div class="spark-label">Correction<span class="spark-status">answered</span></div>
+      <div class="spark-text">A subword piece was described as &ldquo;smaller than a word, but not smaller than a character.&rdquo; It is the other way round: a piece is <em>larger</em> than a character and smaller than a word. &ldquo;fem&rdquo; is bigger than &ldquo;f&rdquo; and smaller than &ldquo;femur&rdquo;.</div>
       <button class="spark-promote">Promote to Passage</button>
     </div>
   </div>
